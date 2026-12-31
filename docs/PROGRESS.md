@@ -4,6 +4,15 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 07 — Production-oriented 3D asset pipeline
+
+- [x] Add Drei `useGLTF` model loading for local GLB and glTF assets with Suspense and a procedural load/error fallback.
+- [x] Add per-asset normalization, scale, and Euler rotation settings; preserve loader-cached geometry/material references across scene clones.
+- [x] Preload model references assigned in the landmark registry.
+- [x] Add reserved directories for buildings, vehicles, street props, textures, and audio.
+- [x] Add a typed provenance manifest and Blender import/performance/export guide.
+- [x] Leave all model slots empty because no real licensed assets have been supplied.
+
 ### Phase 06 — Distinct landmark buildings
 
 - [x] Add five authored landmark forms with distinct architectural signatures: monumental symmetric HQ, exposed engineering exoskeleton, purple-core research lab, asymmetric innovation hub, and transmission mast.
@@ -66,7 +75,8 @@ Updated: 2026-12-31
 - Districts and roads are data in `src/config/city`; `src/three/city` only turns layout data into meshes. Camera and lighting read typed presets.
 - `generateSkyline.ts` derives each building's detail from its ID and seed; `InstancedLayer` uploads matrices once and uses shared geometry/material per category.
 - Registry keys still define landmark IDs. Authored landmark forms are isolated from procedural skyline batches and have larger explicit footprint and interaction bounds.
-- `LandmarkGeometry` maps registry IDs to reusable procedural assemblies or an optional cached GLB. Future camera destinations and disabled interaction bounds stay in registry metadata.
+- `LandmarkGeometry` maps registry IDs to reusable procedural assemblies or the reusable normalized local GLTF loader. Future camera destinations and disabled interaction bounds stay in registry metadata.
+- `src/config/assets/assetManifest.ts` is the provenance ledger; empty local placeholders do not imply third-party sourcing or licensing.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -84,6 +94,7 @@ Updated: 2026-12-31
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
 - Next's current lint dependency chain has peer ranges capped at ESLint 9. The project uses ESLint 9.39.5 for a valid dependency tree; revisit ESLint 10 after those plugins add support. npm marks ESLint 9 as deprecated.
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
+- GLB/glTF loading currently uses Drei's default loader configuration. Draco, Meshopt, and KTX2/Basis decoder setup remains unresolved until real assets and target-device needs are known.
 - Browser GPU rendering, viewport screenshots, and simulated context loss remain unverified because Computer Use permissions were unavailable in this session. The build and HTTP response cannot prove browser WebGL behavior.
 
 ## Validation
@@ -104,3 +115,5 @@ Phase 04 validation: clean `npm ci`, `npm run validate:city`, `npm run lint`, `n
 Phase 05 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator reports 63 buildings, 1,520 lit windows, and 2,554 instances in ten batches; it verifies repeatable facade plans and all four silhouettes. GPU draw calls and frame time remain unmeasured because browser control is unavailable.
 
 Phase 06 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The layout has 45 total buildings: five landmarks and forty background buildings. The generator reports 429 background window instances across ten background batches. Authored landmark facade grids add a further 390 window instances across ten per-facade batches. Browser GPU rendering and mobile framing remain unverified because browser control is unavailable; device frame time and GPU memory have not been measured.
+
+Phase 07 asset-pipeline validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The model loader is typechecked and production-built, but no real GLB/glTF files are present to exercise decoder, normalization, material, or rendering behavior in-browser. No third-party files were downloaded and no model references were enabled; procedural landmark forms remain active. Draco, Meshopt, and KTX2/Basis support is not configured.

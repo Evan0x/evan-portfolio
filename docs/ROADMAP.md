@@ -38,6 +38,7 @@
 
 ## Phase 07 — Portfolio content and building interaction (current)
 
+- Add a provenance-tracked local GLB/glTF asset pipeline with normalization, preloading, and procedural fallback.
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
 - Set a performance budget and accessibility targets before interactive scene work begins.

@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 06 adds five distinct landmark buildings with reusable architectural parts and signage, backed by the seeded Phase 05 skyline. Landmark interactions and final GLB assets are not implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 07 adds a local GLB/glTF loading pipeline with normalization, preloading, Suspense, and procedural fallbacks. No real external models or landmark interactions are enabled.
 
 ## Getting started
 
@@ -36,6 +36,7 @@ npm run validate:city
 | `src/three` | Client-only R3F canvas, scene rendering, capability gate, and fallbacks |
 | `src/state` | Shared Zustand state for experience-level interactions |
 | `src/config` | Site-wide settings and typed city configuration, registry, and layout generation |
+| `src/config/assets` | Typed provenance and optimization manifest for project assets |
 | `src/hooks` | Reusable browser and interaction hooks |
 | `src/data` | Typed portfolio content, separate from presentation |
 | `docs` | Roadmap and milestone progress |
@@ -48,6 +49,7 @@ npm run validate:city
 - `buildingRegistry.ts` owns the five landmark identities and future metadata. `generateCityLayout.ts` adds seeded procedural buildings once, outside React rendering, and rejects overlapping placements.
 - `generateSkyline.ts` derives stable architectural detail from each building ID and the city seed. Window, facade, roof, antenna, and accent geometry is grouped into shared instanced batches rather than separate meshes per feature.
 - `src/three/landmarks` contains authored landmark forms built from shared architectural parts. Registry metadata supplies stable IDs, future interaction bounds, camera destinations, and an optional GLB reference slot.
+- `src/three/assets` provides cached GLB/glTF loading, asset preloading, normalization, transform overrides, Suspense, and error fallbacks. No model URLs are assigned until licensed local files are supplied.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.
@@ -56,3 +58,4 @@ npm run validate:city
 - Portfolio entries stay in `src/data` so real project details can be added without coupling content to scene geometry.
 
 See [docs/CITY_ARCHITECTURE.md](docs/CITY_ARCHITECTURE.md) for the coordinate contract and scene tree, [docs/ROADMAP.md](docs/ROADMAP.md) for planned phases, and [docs/PROGRESS.md](docs/PROGRESS.md) for current status and open decisions.
+See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) for Blender import, manifest, and performance recommendations.

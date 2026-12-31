@@ -52,6 +52,11 @@ export interface AssetReference {
   readonly kind: "model" | "texture" | "audio";
   readonly uri: string;
   readonly label: string;
+  /** Optional multiplicative scale applied after normalization. */
+  readonly scale?: number | readonly [number, number, number];
+  /** Euler rotation in radians. */
+  readonly rotation?: readonly [number, number, number];
+  readonly normalization?: "fit-building" | "none";
 }
 
 export interface FutureInteractionMetadata {

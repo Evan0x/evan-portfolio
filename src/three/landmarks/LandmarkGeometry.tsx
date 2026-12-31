@@ -1,8 +1,7 @@
-import { useMemo } from "react";
-import { useGLTF } from "@react-three/drei";
-
 import { buildingRegistry, type LandmarkId } from "@/config/city/buildingRegistry";
 import type { AssetReference } from "@/config/city/types";
+import { AssetFallback } from "@/three/assets/AssetFallback";
+import { ModelAsset } from "@/three/assets/ModelAsset";
 
 import { AIResearchLab, CentralHQ, EngineeringTower, InnovationHub, NetworkTower } from "./Landmarks";
 
@@ -13,24 +12,6 @@ const proceduralLandmarks: Record<LandmarkId, () => React.JSX.Element> = {
   "innovation-hub": InnovationHub,
   "network-tower": NetworkTower,
 };
-
-function ExternalLandmarkModel({
-  asset,
-  position,
-}: {
-  asset: AssetReference;
-  position: readonly [number, number, number];
-}) {
-  const { scene } = useGLTF(asset.uri);
-  const clone = useMemo(() => scene.clone(true), [scene]);
-
-  return (
-    <group position={position}>
-      {/* Keep the cached GLTF source alive; the loader owns its resources. */}
-      <primitive object={clone} dispose={null} />
-    </group>
-  );
-}
 
 export function LandmarkGeometry({ id }: { id: LandmarkId }) {
   const definition = buildingRegistry[id];
@@ -43,7 +24,12 @@ export function LandmarkGeometry({ id }: { id: LandmarkId }) {
   return (
     <group name={`landmark-${id}`}>
       {modelAsset?.kind === "model"
-        ? <ExternalLandmarkModel asset={modelAsset} position={position} />
+        ? <ModelAsset
+            asset={modelAsset}
+            position={position}
+            dimensions={definition.dimensions}
+            fallback={<group position={position}><AssetFallback dimensions={definition.dimensions} /></group>}
+          />
         : <group position={position}><Model /></group>}
     </group>
   );
