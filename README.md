@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. This first milestone contains a responsive, dark landing page and the foundation for a future 3D experience. The city itself has not been implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 02 adds a responsive HUD shell and reusable cinematic design system. The city itself has not been implemented.
 
 ## Getting started
 
@@ -31,6 +31,7 @@ npm run build
 | --- | --- |
 | `src/app` | App Router routes, metadata, and global styles |
 | `src/ui` | Accessible HTML interface and visual presentation |
+| `src/styles` | Shared design tokens for color, type, spacing, borders, glow, motion, and layers |
 | `src/three` | Future R3F canvas and 3D scene modules |
 | `src/state` | Shared Zustand state for experience-level interactions |
 | `src/config` | Site-wide metadata and settings |
@@ -41,8 +42,10 @@ npm run build
 ## Architecture decisions
 
 - Next.js App Router serves the static landing page as a server-rendered route. Browser-only 3D code will live behind a client boundary when introduced.
-- Tailwind CSS handles layout and typography; a small global stylesheet defines the dark base and decorative grid.
+- Tailwind CSS is available for utility composition. CSS custom properties in `src/styles/tokens.css` define the visual system; `src/ui/ui.css` holds reusable component and HUD styles.
 - Three.js, React Three Fiber, Drei, GSAP, and Zustand are installed for upcoming milestones. The landing page does not initialize WebGL or an animation loop.
+- The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.
+- Motion is restrained and honors `prefers-reduced-motion`. Space Grotesk and IBM Plex Mono are bundled locally for consistent typography without a runtime font request.
 - Strict TypeScript and exact dependency versions plus `package-lock.json` make local and CI installs reproducible.
 - Portfolio entries stay in `src/data` so real project details can be added without coupling content to scene geometry.
 

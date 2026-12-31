@@ -1,5 +1,5 @@
-import { LandingHero } from "@/ui/LandingHero";
+import { HUDShell } from "@/ui/HUDShell";
 
 export default function HomePage() {
-  return <LandingHero />;
+  return <HUDShell />;
 }

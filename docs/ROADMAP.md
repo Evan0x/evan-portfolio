@@ -1,30 +1,36 @@
 # NEO//CITY roadmap
 
-## Phase 0 — Foundation (current)
+## Phase 01 — Foundation (complete)
 
 - Initialize the Next.js App Router project and install the requested stack.
 - Establish strict typing, linting, reproducible package installs, and clear module boundaries.
 - Ship a responsive, dark landing page with NEO//CITY and its tagline.
 
-## Phase 1 — Portfolio content and experience design
+## Phase 02 — Cinematic design system and HUD (current)
+
+- Define reusable color, typography, spacing, border, glow, motion, and layer tokens.
+- Build the responsive full-screen HUD and reusable UI primitives.
+- Mark unavailable city, navigation, and sound controls clearly.
+
+## Phase 03 — Portfolio content and experience design
 
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
 - Set a performance budget and accessibility targets before scene work begins.
 
-## Phase 2 — 3D city prototype
+## Phase 04 — 3D city prototype
 
 - Add a client-only React Three Fiber canvas and a non-WebGL fallback.
 - Prototype city blocks, lighting, camera movement, and project discovery.
 - Keep scene modules, assets, and rendering controls inside `src/three`.
 
-## Phase 3 — Motion and polish
+## Phase 05 — Motion and polish
 
 - Connect GSAP transitions to UI and camera behavior.
 - Honor reduced-motion preferences and add keyboard and touch controls.
 - Profile load time, frame rate, memory, and mobile GPU behavior.
 
-## Phase 4 — Release readiness
+## Phase 06 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.
