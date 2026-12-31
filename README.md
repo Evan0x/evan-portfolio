@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 02 adds a responsive HUD shell and reusable cinematic design system. The city itself has not been implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 03 adds a client-only 3D rendering foundation behind the HUD. The city itself has not been implemented.
 
 ## Getting started
 
@@ -32,7 +32,7 @@ npm run build
 | `src/app` | App Router routes, metadata, and global styles |
 | `src/ui` | Accessible HTML interface and visual presentation |
 | `src/styles` | Shared design tokens for color, type, spacing, borders, glow, motion, and layers |
-| `src/three` | Future R3F canvas and 3D scene modules |
+| `src/three` | Client-only R3F canvas, scene, capability gate, and fallbacks |
 | `src/state` | Shared Zustand state for experience-level interactions |
 | `src/config` | Site-wide metadata and settings |
 | `src/hooks` | Reusable browser and interaction hooks |
@@ -41,9 +41,11 @@ npm run build
 
 ## Architecture decisions
 
-- Next.js App Router serves the static landing page as a server-rendered route. Browser-only 3D code will live behind a client boundary when introduced.
+- Next.js App Router keeps the HUD server-rendered. A small client mount checks WebGL 2 before dynamically loading the Canvas with SSR disabled.
 - Tailwind CSS is available for utility composition. CSS custom properties in `src/styles/tokens.css` define the visual system; `src/ui/ui.css` holds reusable component and HUD styles.
-- Three.js, React Three Fiber, Drei, GSAP, and Zustand are installed for upcoming milestones. The landing page does not initialize WebGL or an animation loop.
+- Three.js and React Three Fiber render a perspective camera, basic lights, a ground plane, and temporary geometry. Drei supplies a development-only Stats monitor and a loading overlay. GSAP and Zustand remain available for later interactions.
+- Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
+- R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.
 - Motion is restrained and honors `prefers-reduced-motion`. Space Grotesk and IBM Plex Mono are bundled locally for consistent typography without a runtime font request.
 - Strict TypeScript and exact dependency versions plus `package-lock.json` make local and CI installs reproducible.
