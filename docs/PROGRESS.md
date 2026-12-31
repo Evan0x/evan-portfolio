@@ -4,6 +4,14 @@ Updated: 2026-12-30
 
 ## Current milestone
 
+### Phase 05 — Procedural skyscraper skyline
+
+- [x] Expand the district layout to 63 buildings while preserving the five registry landmarks and road clearances.
+- [x] Generate four seeded silhouette families with tiered setbacks, modular facade ribs and belt courses, lit window grids, rooftop equipment, antennas, and neon accents.
+- [x] Batch roads, shells, facade details, windows, rooftops, antennas, and accents into ten instanced mesh layers. No per-window React components are created.
+- [x] Extend `npm run validate:city` to check facade determinism, silhouette coverage, instance counts, valid transforms, and a 5,000-instance budget.
+- [x] Document instancing, culling, draw-call goals, and device profiling limits in `docs/CITY_ARCHITECTURE.md`.
+
 ### Phase 04 — Configurable city architecture
 
 - [x] Define typed models for districts, buildings, roads, dimensions, world coordinates, camera destinations, lighting presets, and asset references.
@@ -46,6 +54,7 @@ Updated: 2026-12-30
 - The static production scene uses demand rendering and a DPR cap. The development loop runs continuously for Drei Stats.
 - `buildingRegistry.ts` is the single source for landmark IDs and metadata. `generateCityLayout.ts` uses one seeded stream per district and runs once outside React renders.
 - Districts and roads are data in `src/config/city`; `src/three/city` only turns layout data into meshes. Camera and lighting read typed presets.
+- `generateSkyline.ts` derives each building's detail from its ID and seed; `InstancedLayer` uploads matrices once and uses shared geometry/material per category.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -56,8 +65,9 @@ Updated: 2026-12-30
 ## Unresolved decisions
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
-- The city interaction model, mobile fallback, and visual references need design decisions before Phase 05.
-- Performance and accessibility targets for interactive 3D work need to be set before Phase 05.
+- The city interaction model, mobile fallback, and visual references need design decisions before Phase 06.
+- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 06.
+- Whole-city instanced batches trade fine-grained frustum culling for low draw-call count. Device profiling will determine whether spatial chunks are needed.
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
 - Next's current lint dependency chain has peer ranges capped at ESLint 9. The project uses ESLint 9.39.5 for a valid dependency tree; revisit ESLint 10 after those plugins add support. npm marks ESLint 9 as deprecated.
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
@@ -77,3 +87,5 @@ Phase 02 checks after a clean `npm ci`: `npm run build`, `npm run typecheck`, an
 Phase 03 validation: `npm run build`, `npm run typecheck`, `npm run lint`, and `git diff --check` passed. `npm run dev` returned HTTP 200 for `/`; `npm start` served the prerendered HUD and 3D loading state. A Node 24 capability probe confirmed server, supported, and unsupported outcomes, including release of the temporary WebGL context. Browser GPU initialization and fallback behavior remain unverified because Computer Use permissions were unavailable.
 
 Phase 04 validation: clean `npm ci`, `npm run validate:city`, `npm run lint`, `npm run build`, and `npm run typecheck` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator confirmed 45 buildings, four roads, seed `42024`, stable same-seed output, changed procedural output for a different seed, unique IDs, and no overlapping building footprints. Browser GPU rendering and mobile framing remain unverified because Computer Use permission was unavailable.
+
+Phase 05 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator reports 63 buildings, 1,520 lit windows, and 2,554 instances in ten batches; it verifies repeatable facade plans and all four silhouettes. GPU draw calls and frame time remain unmeasured because browser control is unavailable.

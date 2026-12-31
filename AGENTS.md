@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a configurable city layout rendered with temporary geometry. Do not add building interactions until a later task requests them.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a procedural skyscraper skyline. Do not add building interactions until a later task requests them.
 
 ## Boundaries
 
@@ -12,6 +12,7 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 - Keep server-rendered routes free of browser-only Three.js imports. Preserve the client-only scene boundary in `src/three/SceneMount.tsx`.
 - Keep 3D objects declarative where possible so React Three Fiber can dispose their resources on unmount. Keep the DOM HUD outside the Canvas tree.
 - Keep landmark identity, position, display name, and future metadata in `src/config/city/buildingRegistry.ts`. Generate procedural buildings from the seed outside React rendering.
+- Keep facade and window variation deterministic. Batch repeated geometry with instancing; do not create a React component per window.
 - Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.
 - Respect reduced motion, keyboard navigation, mobile layouts, and a fallback for devices without WebGL in future interactive phases.
 

@@ -11,7 +11,10 @@ const sourceRoot = resolve("src/config/city");
 const outputRoot = mkdtempSync(join(tmpdir(), "neo-city-layout-"));
 
 try {
-  const program = ts.createProgram([join(sourceRoot, "generateCityLayout.ts")], {
+  const program = ts.createProgram([
+    join(sourceRoot, "generateCityLayout.ts"),
+    join(sourceRoot, "generateSkyline.ts"),
+  ], {
     module: ts.ModuleKind.CommonJS,
     moduleResolution: ts.ModuleResolutionKind.Node10,
     target: ts.ScriptTarget.ES2020,
@@ -34,11 +37,13 @@ try {
   }
 
   const { cityLayout, generateCityLayout } = require(join(outputRoot, "generateCityLayout.js"));
+  const { skylinePlan, generateSkylinePlan } = require(join(outputRoot, "generateSkyline.js"));
   const { cityConfig } = require(join(outputRoot, "cityConfig.js"));
   const { landmarkIds } = require(join(outputRoot, "buildingRegistry.js"));
 
   assert.deepEqual(generateCityLayout(cityConfig), cityLayout, "same seed must reproduce the layout");
-  assert.equal(cityLayout.buildings.length, 45, "five landmarks and forty generated buildings expected");
+  const expectedCount = landmarkIds.length + cityConfig.districts.reduce((total, district) => total + district.proceduralBuildingCount, 0);
+  assert.equal(cityLayout.buildings.length, expectedCount, "registry landmarks and configured background buildings expected");
   assert.deepEqual(cityLayout.buildings.filter((building) => building.kind === "landmark").map((building) => building.id), landmarkIds);
   assert.equal(new Set(cityLayout.buildings.map((building) => building.id)).size, cityLayout.buildings.length);
 
@@ -60,7 +65,29 @@ try {
   }
 
   assert.throws(() => generateCityLayout({ ...cityConfig, seed: Number.NaN }), /seed/i);
-  process.stdout.write(`City layout valid: ${cityLayout.buildings.length} buildings, ${cityLayout.roads.length} roads, seed ${cityLayout.seed}.\n`);
+  assert.deepEqual(generateSkylinePlan(cityLayout, cityConfig.seed), skylinePlan, "same seed must reproduce facade detail");
+  assert.notDeepEqual(
+    generateSkylinePlan(cityLayout, cityConfig.seed + 1).batches,
+    skylinePlan.batches,
+    "changing the detail seed must change facades",
+  );
+  assert.equal(skylinePlan.profiles.length, cityLayout.buildings.length);
+  assert.equal(new Set(skylinePlan.profiles.map((profile) => profile.silhouette)).size, 4);
+  const windows = Object.entries(skylinePlan.batches)
+    .filter(([name]) => name.startsWith("window-"))
+    .reduce((total, [, instances]) => total + instances.length, 0);
+  assert.ok(windows > 1000 && windows < 10000, `unexpected window instance count: ${windows}`);
+  const activeBatches = Object.values(skylinePlan.batches).filter((instances) => instances.length > 0);
+  const instanceCount = activeBatches.reduce((total, instances) => total + instances.length, 0);
+  assert.ok(activeBatches.length <= 10, `too many skyline batches: ${activeBatches.length}`);
+  assert.ok(instanceCount < 5000, `too many skyline instances: ${instanceCount}`);
+  for (const [name, instances] of Object.entries(skylinePlan.batches)) {
+    for (const instance of instances) {
+      assert.ok(Object.values(instance.position).every(Number.isFinite), `invalid ${name} position`);
+      assert.ok(Object.values(instance.scale).every((value) => Number.isFinite(value) && value > 0), `invalid ${name} scale`);
+    }
+  }
+  process.stdout.write(`City valid: ${cityLayout.buildings.length} buildings, ${windows} lit windows, ${instanceCount} instances in ${activeBatches.length} batches, seed ${cityLayout.seed}.\n`);
 } finally {
   rmSync(outputRoot, { recursive: true, force: true });
 }

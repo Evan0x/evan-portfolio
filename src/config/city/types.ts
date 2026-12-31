@@ -10,6 +10,8 @@ export interface BuildingDimensions {
   readonly depth: number;
 }
 
+export type BuildingSilhouette = "slab" | "setback" | "stepped" | "spire";
+
 export type DistrictId = "core" | "engineering" | "research" | "innovation" | "network";
 
 export interface CityDistrict {
@@ -63,6 +65,7 @@ export interface LandmarkDefinition {
   /** Ground-level footprint center. */
   readonly position: WorldCoordinates;
   readonly dimensions: BuildingDimensions;
+  readonly silhouette: BuildingSilhouette;
   readonly cameraDestination: CameraDestination;
   readonly assets: readonly AssetReference[];
   readonly futureInteraction: FutureInteractionMetadata;
@@ -92,4 +95,33 @@ export interface CityLayout {
   readonly districts: readonly CityDistrict[];
   readonly roads: readonly Road[];
   readonly buildings: readonly Building[];
+}
+
+export type SkylineLayer =
+  | "road"
+  | "shell"
+  | "facade"
+  | "roof"
+  | "antenna"
+  | "window-cyan"
+  | "window-violet"
+  | "window-amber"
+  | "accent-cyan"
+  | "accent-violet";
+
+export interface SkylineInstance {
+  readonly position: WorldCoordinates;
+  readonly scale: WorldCoordinates;
+  readonly color?: string;
+}
+
+export interface SkylineProfile {
+  readonly buildingId: string;
+  readonly silhouette: BuildingSilhouette;
+  readonly sectionCount: number;
+}
+
+export interface SkylinePlan {
+  readonly profiles: readonly SkylineProfile[];
+  readonly batches: Readonly<Record<SkylineLayer, readonly SkylineInstance[]>>;
 }

@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 04 adds a typed, seeded city layout rendered as temporary geometry behind the HUD. Building interactions and final city art are not implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 05 adds a seeded skyscraper skyline with tiered silhouettes, modular facades, illuminated windows, rooftop equipment, antennas, and restrained neon accents. Building interactions and final city art are not implemented.
 
 ## Getting started
 
@@ -44,8 +44,9 @@ npm run validate:city
 
 - Next.js App Router keeps the HUD server-rendered. A small client mount checks WebGL 2 before dynamically loading the Canvas with SSR disabled.
 - Tailwind CSS is available for utility composition. CSS custom properties in `src/styles/tokens.css` define the visual system; `src/ui/ui.css` holds reusable component and HUD styles.
-- Three.js and React Three Fiber render a configurable city footprint using temporary boxes, roads, ground, and preset lighting. Drei supplies a development-only Stats monitor and a loading overlay. GSAP and Zustand remain available for later interactions.
+- Three.js and React Three Fiber render a configurable city footprint with procedural skyscraper massing, roads, ground, and preset lighting. Drei supplies a development-only Stats monitor and a loading overlay. GSAP and Zustand remain available for later interactions.
 - `buildingRegistry.ts` owns the five landmark identities and future metadata. `generateCityLayout.ts` adds seeded procedural buildings once, outside React rendering, and rejects overlapping placements.
+- `generateSkyline.ts` derives stable architectural detail from each building ID and the city seed. Window, facade, roof, antenna, and accent geometry is grouped into shared instanced batches rather than separate meshes per feature.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.

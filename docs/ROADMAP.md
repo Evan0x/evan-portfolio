@@ -24,7 +24,13 @@
 - Establish the five-landmark building registry and deterministic seeded generation.
 - Render a noninteractive city layout with temporary geometry and document its coordinate system and scene hierarchy.
 
-## Phase 05 — Portfolio content and building interaction (next)
+## Phase 05 — Procedural skyscraper skyline (complete)
+
+- Add distinct seeded silhouettes, tiered massing, modular facades, illuminated windows, and rooftop details.
+- Batch repeated geometry and materials with instancing and record a performance budget.
+- Increase background density around landmark districts without adding interactions.
+
+## Phase 06 — Portfolio content and building interaction (next)
 
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
@@ -32,13 +38,13 @@
 - Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
 
-## Phase 06 — Motion and polish
+## Phase 07 — Motion and polish
 
 - Connect GSAP transitions to UI and camera behavior.
 - Honor reduced-motion preferences and add keyboard and touch controls.
 - Profile load time, frame rate, memory, and mobile GPU behavior.
 
-## Phase 07 — Release readiness
+## Phase 08 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

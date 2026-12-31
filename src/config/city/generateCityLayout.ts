@@ -1,30 +1,16 @@
 import { buildingRegistry, landmarkIds } from "./buildingRegistry";
 import { cityConfig } from "./cityConfig";
+import { seededRandom } from "./random";
 import type { Building, BuildingDimensions, CityConfig, CityDistrict, CityLayout, Road, WorldCoordinates } from "./types";
 
 const PLACEMENT_ATTEMPTS = 160;
-const BUILDING_CLEARANCE = 0.65;
+const BUILDING_CLEARANCE = 0.4;
 const ROAD_CLEARANCE = 0.25;
 
 type Footprint = { position: WorldCoordinates; width: number; depth: number };
 
 function isPositive(value: number): boolean {
   return Number.isFinite(value) && value > 0;
-}
-
-function seededRandom(seed: number, key: string): () => number {
-  let state = 2166136261 ^ seed;
-  for (let index = 0; index < key.length; index += 1) {
-    state = Math.imul(state ^ key.charCodeAt(index), 16777619);
-  }
-
-  return () => {
-    state += 0x6d2b79f5;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 function round(value: number): number {
@@ -102,9 +88,9 @@ function makeCandidate(
   random: () => number,
 ): Building {
   const dimensions: BuildingDimensions = {
-    width: round(1.5 + random() * 1.4),
-    height: round(2.5 + random() * 6.5),
-    depth: round(1.5 + random() * 1.4),
+    width: round(1.3 + random() * 1.2),
+    height: round(4.5 + random() * 10),
+    depth: round(1.3 + random() * 1.2),
   };
   const xRange = district.bounds.width / 2 - dimensions.width / 2 - 0.35;
   const zRange = district.bounds.depth / 2 - dimensions.depth / 2 - 0.35;
