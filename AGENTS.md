@@ -1,0 +1,17 @@
+# Agent guidance for NEO//CITY
+
+## Project intent
+
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a minimal landing page. Do not add the city until a later task requests it.
+
+## Boundaries
+
+- Use Next.js App Router, React, strict TypeScript, and Tailwind CSS.
+- Keep interface components in `src/ui`, scene code in `src/three`, shared state in `src/state`, hooks in `src/hooks`, configuration in `src/config`, and portfolio content in `src/data`.
+- Keep server-rendered routes free of browser-only Three.js imports. Introduce a client-only scene boundary when 3D work begins.
+- Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.
+- Respect reduced motion, keyboard navigation, mobile layouts, and a fallback for devices without WebGL in future interactive phases.
+
+## Before handing off work
+
+Run `npm run typecheck`, `npm run lint`, and `npm run build`. Update `docs/PROGRESS.md` with what changed, validation results, and unresolved decisions. Do not commit or push unless explicitly asked.

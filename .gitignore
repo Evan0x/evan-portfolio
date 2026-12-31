@@ -1,0 +1,28 @@
+# Dependencies and package manager state
+node_modules/
+.npm/
+*.log
+
+# Next.js and build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Test and coverage artifacts
+coverage/
+playwright-report/
+test-results/
