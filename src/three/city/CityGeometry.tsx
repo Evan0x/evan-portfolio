@@ -2,6 +2,7 @@ import { skylinePlan } from "@/config/city/generateSkyline";
 import type { SkylineLayer } from "@/config/city/types";
 
 import { GroundPlane } from "../GroundPlane";
+import { LandmarkDistrict } from "../landmarks/LandmarkDistrict";
 import { InstancedLayer } from "./InstancedLayer";
 
 const layers: readonly SkylineLayer[] = [
@@ -16,6 +17,7 @@ export function CityGeometry() {
       {layers.map((layer) => (
         <InstancedLayer key={layer} layer={layer} instances={skylinePlan.batches[layer]} />
       ))}
+      <LandmarkDistrict />
     </group>
   );
 }

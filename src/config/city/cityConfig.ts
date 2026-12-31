@@ -4,11 +4,11 @@ export const cityConfig = {
   seed: 42024,
   ground: { width: 60, depth: 60 },
   districts: [
-    { id: "core", displayName: "Core", center: { x: 0, y: 0, z: 0 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 10, buildingColor: "#1b3554" },
-    { id: "engineering", displayName: "Engineering", center: { x: -20, y: 0, z: -20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 12, buildingColor: "#234469" },
-    { id: "research", displayName: "Research", center: { x: 20, y: 0, z: -20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 12, buildingColor: "#2e315f" },
-    { id: "innovation", displayName: "Innovation", center: { x: -20, y: 0, z: 20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 12, buildingColor: "#304365" },
-    { id: "network", displayName: "Network", center: { x: 20, y: 0, z: 20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 12, buildingColor: "#233c62" },
+    { id: "core", displayName: "Core", center: { x: 0, y: 0, z: 0 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 0, buildingColor: "#1b3554" },
+    { id: "engineering", displayName: "Engineering", center: { x: -20, y: 0, z: -20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 10, buildingColor: "#234469" },
+    { id: "research", displayName: "Research", center: { x: 20, y: 0, z: -20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 10, buildingColor: "#2e315f" },
+    { id: "innovation", displayName: "Innovation", center: { x: -20, y: 0, z: 20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 10, buildingColor: "#304365" },
+    { id: "network", displayName: "Network", center: { x: 20, y: 0, z: 20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 10, buildingColor: "#233c62" },
   ],
   roads: [
     { id: "west-corridor", axis: "z", position: { x: -9, y: 0.01, z: 0 }, length: 56, width: 3 },

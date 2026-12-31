@@ -11,6 +11,7 @@ export interface BuildingDimensions {
 }
 
 export type BuildingSilhouette = "slab" | "setback" | "stepped" | "spire";
+export type LandmarkArchitecture = "monumental" | "exoskeleton" | "energy-core" | "asymmetric" | "transmission-mast";
 
 export type DistrictId = "core" | "engineering" | "research" | "innovation" | "network";
 
@@ -57,6 +58,13 @@ export interface FutureInteractionMetadata {
   readonly enabled: boolean;
   readonly intent: "focus-landmark" | "open-content";
   readonly contentSlug?: string;
+  readonly bounds: InteractionBounds;
+}
+
+export interface InteractionBounds {
+  /** World-space center of the future picking volume. */
+  readonly center: WorldCoordinates;
+  readonly dimensions: BuildingDimensions;
 }
 
 export interface LandmarkDefinition {
@@ -66,8 +74,10 @@ export interface LandmarkDefinition {
   readonly position: WorldCoordinates;
   readonly dimensions: BuildingDimensions;
   readonly silhouette: BuildingSilhouette;
+  readonly architecture: LandmarkArchitecture;
   readonly cameraDestination: CameraDestination;
   readonly assets: readonly AssetReference[];
+  readonly modelAsset?: AssetReference;
   readonly futureInteraction: FutureInteractionMetadata;
 }
 

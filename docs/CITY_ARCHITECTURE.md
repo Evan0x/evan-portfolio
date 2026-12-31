@@ -31,13 +31,27 @@ The ground plane sits at `Y = -0.06`. Road surfaces sit at `Y = 0.01` or `0.02` 
 
 `generateCityLayout.ts` places registry landmarks first. It derives a separate pseudorandom stream for each district from the city seed and district ID, then places procedural buildings inside that district. Candidate footprints are rejected if they overlap buildings or roads. Placement attempts are bounded; an impossible configuration throws an explicit error instead of silently dropping buildings.
 
-The layout generator runs once at module load, outside React rendering. The current seed `42024` yields five landmarks, fifty-eight procedural background buildings, and four roads. Changing the seed changes procedural placement; registry landmarks stay fixed. `generateSkyline.ts` uses a separate stream keyed by each building ID, so adding another building does not reshuffle existing facades. Run `npm run validate:city` to check determinism, IDs, expected counts, footprint overlap, silhouettes, instance budgets, and facade stability.
+The layout generator runs once at module load, outside React rendering. The current seed `42024` yields five landmarks, forty procedural background buildings, and four roads. The central district is reserved for Central HQ, while the four surrounding districts hold ten generated buildings each. Changing the seed changes procedural placement; registry landmarks stay fixed. `generateSkyline.ts` uses a separate stream keyed by each background building ID, so adding another building does not reshuffle existing facades. Run `npm run validate:city` to check determinism, IDs, expected counts, footprint overlap, silhouettes, instance budgets, and facade stability.
 
 ## Procedural skyscrapers
 
 Four silhouette families—slab, setback, stepped, and spire—use three or four vertically stacked massing sections. A projecting podium and narrower shaft or crown create real depth rather than a single scaled box. Belt courses and corner ribs repeat as facade modules. Seeded window grids skip regular mechanical floors and illuminate only a subset of cells. Rooftop equipment and antennas vary by building; landmarks always receive a restrained neon edge or crown accent.
 
 Landmark silhouette choices are stored in the registry. Background heights, widths, silhouettes, window patterns, equipment, and accents derive from the city seed. Geometry remains noninteractive.
+
+## Landmark architecture
+
+`src/three/landmarks/Landmarks.tsx` defines five hand-shaped assemblies from reusable `BoxPart`, `RoundTower`, `Ring`, `NeonStrip`, `WindowGrid`, and `Signage` parts. Landmark IDs remain the keys in `buildingRegistry.ts`; `LandmarkDistrict` maps those keys to the authored modules. Landmark massing is excluded from background skyline batches to avoid overlapping duplicate shells.
+
+| Stable ID | Architectural form | Visual cue |
+| --- | --- | --- |
+| `central-hq` | Symmetrical podium, central shaft, twin wings, and crown | Blue pilasters, matched window banks, and CENTRAL HQ sign |
+| `engineering-tower` | Industrial round core with an exposed perimeter exoskeleton | Repeating diagonal trusses and cyan edge rails |
+| `ai-research-lab` | Framed research slab around a vertical core | Purple luminous cylinder and concentric rings |
+| `innovation-hub` | Offset, canted masses and crossing structural beams | Asymmetric cyan and violet spines |
+| `network-tower` | Narrow mast with stacked transmission arms and dishes | Antenna cluster and red/cyan signal lights |
+
+Every registry item carries a world-space future interaction box and camera destination. `futureInteraction.enabled` remains false and no pointer handlers are attached. If `modelAsset` is later set to a model reference, `LandmarkGeometry` loads a cloned GLB through Drei's cached loader. GLBs should use the registry landmark origin at ground center and be authored in the configured world-unit dimensions; `dispose={null}` leaves cached source resources under loader ownership.
 
 ## Scene hierarchy
 
@@ -55,6 +69,13 @@ HUDShell (server-rendered DOM)
         │           ├── roads, shells, facade details, roof equipment, antennas
         │           ├── three window colors
         │           └── two restrained neon accent colors
+        │       └── LandmarkDistrict
+        │           └── LandmarkGeometry × 5
+        │               ├── CentralHQ
+        │               ├── EngineeringTower
+        │               ├── AIResearchLab
+        │               ├── InnovationHub
+        │               └── NetworkTower
         └── Drei Stats (development only)
 ```
 
@@ -62,14 +83,15 @@ The canvas is a background layer and has no building event handlers. R3F owns de
 
 ## Performance considerations
 
-- The current plan has **63 buildings, 1,520 lit window instances, and 2,554 total instances in 10 instanced batches**. The ground plane is one additional mesh. These are geometry counts, not measured browser draw calls.
+- The current plan has **45 buildings**: five authored landmarks and forty background buildings. Background geometry has 429 lit window instances and 1,015 total instances in 10 instanced batches. Landmark window grids add 390 lit windows in 10 more instanced meshes. The ground plane is one additional mesh. These are geometry counts, not measured browser draw calls.
 - Each batch shares one unit geometry and one material; per-instance matrices encode position and scale. Shell colors use instance colors. No React tree node or draw call is created for each window.
+- Each landmark window facade uses a small `InstancedMesh`. Other landmark parts use reusable building modules and remain a small set of authored mesh draws; the current landmark forms add more draws than a GLB or combined static mesh would.
 - Matrices and bounding spheres are uploaded once when a batch mounts, then production uses R3F demand rendering. DPR remains capped at 1.5; no shadow maps, bloom pass, animated windows, or per-building lights are allocated.
 - Whole-city batches have broad bounding spheres. They reduce draw calls but limit fine-grained frustum culling. Spatially chunk the batches if the city grows substantially or mobile GPU profiling shows a cost.
-- `npm run validate:city` enforces fewer than 5,000 instances and no more than 10 active skyline batches. Real frame time, GPU memory, and visual density still need device profiling.
+- `npm run validate:city` enforces fewer than 5,000 background instances and no more than 10 active background batches; it also checks the landmark identity, architecture uniqueness, future bounds, and camera targets. Real frame time, GPU memory, and visual density still need device profiling.
 
 ## Current limits
 
 - Roads and footprints are axis-aligned rectangles. Rotated buildings and curved roads need a more capable collision model.
-- Procedural massing is still an art-direction placeholder; authored models, textures, and interaction behavior are not implemented.
+- Landmark forms use procedural primitives; replacement GLBs have not yet been supplied.
 - Browser GPU behavior and mobile framing still require visual verification on real devices.

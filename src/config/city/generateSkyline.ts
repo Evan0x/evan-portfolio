@@ -166,6 +166,7 @@ export function generateSkylinePlan(layout: CityLayout = cityLayout, seed: numbe
   const districtColors = new Map(layout.districts.map((district) => [district.id, district.buildingColor]));
 
   for (const building of layout.buildings) {
+    if (building.kind === "landmark") continue;
     addBuilding(batches, profiles, building, districtColors.get(building.districtId) ?? "#213b58", seed);
   }
 

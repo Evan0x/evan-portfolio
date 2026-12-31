@@ -1,8 +1,18 @@
 # Progress
 
-Updated: 2026-12-30
+Updated: 2026-12-31
 
 ## Current milestone
+
+### Phase 06 — Distinct landmark buildings
+
+- [x] Add five authored landmark forms with distinct architectural signatures: monumental symmetric HQ, exposed engineering exoskeleton, purple-core research lab, asymmetric innovation hub, and transmission mast.
+- [x] Build reusable `BoxPart`, `NeonStrip`, `RoundTower`, `Ring`, `WindowGrid`, and `Signage` components.
+- [x] Add locally fonted signage and deterministic, batched landmark facade windows.
+- [x] Keep landmark IDs stable, add architecture type, camera destinations, and disabled future interaction bounds in the registry.
+- [x] Exclude landmarks from generic background shells and render them in a dedicated landmark scene branch.
+- [x] Add a cached GLB replacement path through optional `modelAsset` metadata.
+- [x] Leave pointer/click interaction unimplemented.
 
 ### Phase 05 — Procedural skyscraper skyline
 
@@ -55,6 +65,8 @@ Updated: 2026-12-30
 - `buildingRegistry.ts` is the single source for landmark IDs and metadata. `generateCityLayout.ts` uses one seeded stream per district and runs once outside React renders.
 - Districts and roads are data in `src/config/city`; `src/three/city` only turns layout data into meshes. Camera and lighting read typed presets.
 - `generateSkyline.ts` derives each building's detail from its ID and seed; `InstancedLayer` uploads matrices once and uses shared geometry/material per category.
+- Registry keys still define landmark IDs. Authored landmark forms are isolated from procedural skyline batches and have larger explicit footprint and interaction bounds.
+- `LandmarkGeometry` maps registry IDs to reusable procedural assemblies or an optional cached GLB. Future camera destinations and disabled interaction bounds stay in registry metadata.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -65,9 +77,10 @@ Updated: 2026-12-30
 ## Unresolved decisions
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
-- The city interaction model, mobile fallback, and visual references need design decisions before Phase 06.
-- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 06.
+- The city interaction model, mobile fallback, and visual references need design decisions before Phase 07 interaction work.
+- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 07 interaction work.
 - Whole-city instanced batches trade fine-grained frustum culling for low draw-call count. Device profiling will determine whether spatial chunks are needed.
+- Landmark details add a small number of authored mesh draws; ten facade window grids use instancing. GLBs should use the landmark origin at ground center and match configured world-unit dimensions.
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
 - Next's current lint dependency chain has peer ranges capped at ESLint 9. The project uses ESLint 9.39.5 for a valid dependency tree; revisit ESLint 10 after those plugins add support. npm marks ESLint 9 as deprecated.
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
@@ -89,3 +102,5 @@ Phase 03 validation: `npm run build`, `npm run typecheck`, `npm run lint`, and `
 Phase 04 validation: clean `npm ci`, `npm run validate:city`, `npm run lint`, `npm run build`, and `npm run typecheck` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator confirmed 45 buildings, four roads, seed `42024`, stable same-seed output, changed procedural output for a different seed, unique IDs, and no overlapping building footprints. Browser GPU rendering and mobile framing remain unverified because Computer Use permission was unavailable.
 
 Phase 05 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator reports 63 buildings, 1,520 lit windows, and 2,554 instances in ten batches; it verifies repeatable facade plans and all four silhouettes. GPU draw calls and frame time remain unmeasured because browser control is unavailable.
+
+Phase 06 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The layout has 45 total buildings: five landmarks and forty background buildings. The generator reports 429 background window instances across ten background batches. Authored landmark facade grids add a further 390 window instances across ten per-facade batches. Browser GPU rendering and mobile framing remain unverified because browser control is unavailable; device frame time and GPU memory have not been measured.

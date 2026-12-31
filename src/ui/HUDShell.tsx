@@ -15,7 +15,7 @@ export function HUDShell({ background }: { background?: ReactNode }) {
       <div className="hud-frame">
         <header className="hud-topbar">
           <div className="hud-brand" aria-label="NEO CITY">NEO<span>{"//"}</span>CITY</div>
-          <HUDLabel>Portfolio interface / Phase 05</HUDLabel>
+          <HUDLabel>Portfolio interface / Phase 06</HUDLabel>
           <StatusIndicator status="standby" label="System standby" />
         </header>
 
@@ -33,7 +33,7 @@ export function HUDShell({ background }: { background?: ReactNode }) {
           <GlassPanel id="system-status" className="system-panel" role="region" aria-labelledby="system-heading">
             <div className="system-panel__header">
               <HUDLabel>System overview</HUDLabel>
-              <span className="system-panel__code">NC / 05</span>
+              <span className="system-panel__code">NC / 06</span>
             </div>
             <SectionHeading
               id="system-heading"

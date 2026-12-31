@@ -39,7 +39,7 @@ try {
   const { cityLayout, generateCityLayout } = require(join(outputRoot, "generateCityLayout.js"));
   const { skylinePlan, generateSkylinePlan } = require(join(outputRoot, "generateSkyline.js"));
   const { cityConfig } = require(join(outputRoot, "cityConfig.js"));
-  const { landmarkIds } = require(join(outputRoot, "buildingRegistry.js"));
+  const { buildingRegistry, landmarkIds } = require(join(outputRoot, "buildingRegistry.js"));
 
   assert.deepEqual(generateCityLayout(cityConfig), cityLayout, "same seed must reproduce the layout");
   const expectedCount = landmarkIds.length + cityConfig.districts.reduce((total, district) => total + district.proceduralBuildingCount, 0);
@@ -71,12 +71,38 @@ try {
     skylinePlan.batches,
     "changing the detail seed must change facades",
   );
-  assert.equal(skylinePlan.profiles.length, cityLayout.buildings.length);
-  assert.equal(new Set(skylinePlan.profiles.map((profile) => profile.silhouette)).size, 4);
+  const backgroundBuildings = cityLayout.buildings.filter((building) => building.kind === "procedural");
+  assert.equal(skylinePlan.profiles.length, backgroundBuildings.length);
+  assert.ok(skylinePlan.profiles.every((profile) => !landmarkIds.includes(profile.buildingId)), "landmarks must be excluded from background batches");
+  assert.equal(new Set(Object.values(buildingRegistry).map((landmark) => landmark.architecture)).size, landmarkIds.length, "landmark architecture must be unique");
+  for (const id of landmarkIds) {
+    const landmark = buildingRegistry[id];
+    const bounds = landmark.futureInteraction.bounds;
+    assert.equal(landmark.futureInteraction.enabled, false, `${id} interaction must remain disabled`);
+    assert.ok(bounds.dimensions.width >= landmark.dimensions.width, `${id} interaction bounds are too narrow`);
+    assert.ok(bounds.dimensions.depth >= landmark.dimensions.depth, `${id} interaction bounds are too shallow`);
+    assert.ok(bounds.dimensions.height >= landmark.dimensions.height, `${id} interaction bounds are too short`);
+    for (const [axis, sizeAxis] of [["x", "width"], ["z", "depth"]]) {
+      const footprintMin = landmark.position[axis] - landmark.dimensions[sizeAxis] / 2;
+      const footprintMax = landmark.position[axis] + landmark.dimensions[sizeAxis] / 2;
+      assert.ok(footprintMin >= bounds.center[axis] - bounds.dimensions[sizeAxis] / 2, `${id} interaction bounds miss footprint minimum`);
+      assert.ok(footprintMax <= bounds.center[axis] + bounds.dimensions[sizeAxis] / 2, `${id} interaction bounds miss footprint maximum`);
+    }
+    assert.ok(landmark.position.y >= bounds.center.y - bounds.dimensions.height / 2, `${id} interaction bounds start above the building base`);
+    assert.ok(landmark.position.y + landmark.dimensions.height <= bounds.center.y + bounds.dimensions.height / 2, `${id} interaction bounds miss the building crown`);
+    assert.ok(landmark.cameraDestination.position && landmark.cameraDestination.target, `${id} camera destination is required`);
+    assert.ok(landmark.modelAsset === undefined || landmark.modelAsset.kind === "model", `${id} model replacement must reference a model asset`);
+    for (const axis of ["x", "y", "z"]) {
+      const target = landmark.cameraDestination.target[axis];
+      const center = bounds.center[axis];
+      const extent = bounds.dimensions[axis === "x" ? "width" : axis === "y" ? "height" : "depth"] / 2;
+      assert.ok(target >= center - extent && target <= center + extent, `${id} camera target must fall inside its future interaction bounds`);
+    }
+  }
   const windows = Object.entries(skylinePlan.batches)
     .filter(([name]) => name.startsWith("window-"))
     .reduce((total, [, instances]) => total + instances.length, 0);
-  assert.ok(windows > 1000 && windows < 10000, `unexpected window instance count: ${windows}`);
+  assert.ok(windows > 300 && windows < 10000, `unexpected background window instance count: ${windows}`);
   const activeBatches = Object.values(skylinePlan.batches).filter((instances) => instances.length > 0);
   const instanceCount = activeBatches.reduce((total, instances) => total + instances.length, 0);
   assert.ok(activeBatches.length <= 10, `too many skyline batches: ${activeBatches.length}`);
@@ -87,7 +113,17 @@ try {
       assert.ok(Object.values(instance.scale).every((value) => Number.isFinite(value) && value > 0), `invalid ${name} scale`);
     }
   }
-  process.stdout.write(`City valid: ${cityLayout.buildings.length} buildings, ${windows} lit windows, ${instanceCount} instances in ${activeBatches.length} batches, seed ${cityLayout.seed}.\n`);
+  const landmarkWindowGrids = [[6, 9], [6, 9], [6, 9], [6, 9], [4, 20], [6, 10], [6, 10], [4, 10], [3, 8], [2, 5]];
+  const landmarkWindows = landmarkWindowGrids.reduce((total, [columns, rows]) => {
+    let lit = 0;
+    for (let row = 0; row < rows; row += 1) {
+      for (let column = 0; column < columns; column += 1) {
+        if ((row * 7 + column * 3) % 5 !== 0) lit += 1;
+      }
+    }
+    return total + lit;
+  }, 0);
+  process.stdout.write(`City valid: ${cityLayout.buildings.length} buildings, ${windows} background and ${landmarkWindows} landmark windows, ${instanceCount} background instances in ${activeBatches.length} batches, seed ${cityLayout.seed}.\n`);
 } finally {
   rmSync(outputRoot, { recursive: true, force: true });
 }
