@@ -66,15 +66,21 @@
 - Support mouse and touch while suppressing selection after camera drags.
 - Keep interaction targets limited to registered landmarks; defer portfolio panels and project content.
 
-## Phase 12 — Portfolio content and motion
+## Phase 12 — Application navigation state machine (complete)
+
+- Coordinate boot, overview, building flight/focus, return, and fallback with explicit typed transitions.
+- Route selection, camera completion, HUD status, loading, Escape, and browser Back through Zustand.
+- Reject invalid navigation and stale camera completion callbacks; verify interrupted and rapid requests with automated tests.
+
+## Phase 13 — Portfolio content and motion
 
 - Gather real biography, project details, links, and visual references.
-- Define site navigation, scene narrative, mobile behavior, performance budget, and accessibility targets.
+- Define scene narrative, mobile behavior, performance budget, and accessibility targets.
 - Add project discovery and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
-- Connect GSAP transitions to UI and honor reduced-motion preferences.
+- Connect portfolio UI transitions to navigation and honor reduced-motion preferences.
 
-## Phase 13 — Release readiness
+## Phase 14 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

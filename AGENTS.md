@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds landmark hover and selection over the cinematic camera controller. Keep portfolio panels and content interactions out until they are requested.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds the typed application navigation state machine over landmark selection and the cinematic camera controller. Keep portfolio panels and content interactions out until they are requested.
 
 ## Boundaries
 
@@ -23,4 +23,4 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 
 ## Before handing off work
 
-Run `npm run validate:city`, `npm run typecheck`, `npm run lint`, and `npm run build`. Update `docs/PROGRESS.md` with what changed, validation results, and unresolved decisions. Do not commit or push unless explicitly asked.
+Run `npm run validate:city`, `npm run test:navigation`, `npm run typecheck`, `npm run lint`, and `npm run build`. Update `docs/PROGRESS.md` with what changed, validation results, and unresolved decisions. Do not commit or push unless explicitly asked.

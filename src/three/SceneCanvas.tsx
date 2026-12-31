@@ -2,7 +2,7 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Html, Stats } from "@react-three/drei";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { ACESFilmicToneMapping } from "three";
 
 import { cityConfig } from "@/config/city/cityConfig";
@@ -11,6 +11,7 @@ import { cinematicQualityProfiles } from "@/config/rendering/cinematicQuality";
 import { cameraNavigation } from "@/state/useCameraNavigationStore";
 import { useExperienceStore } from "@/state/useExperienceStore";
 import { useCameraNavigationStore } from "@/state/useCameraNavigationStore";
+import { NavigationInputController } from "@/state/NavigationInputController";
 
 import { CameraRig } from "./CameraRig";
 import { CinematicPostprocessing } from "./CinematicPostprocessing";
@@ -38,7 +39,7 @@ function SceneAssetLoading() {
 }
 
 function CameraTestControls() {
-  const state = useCameraNavigationStore((navigation) => navigation.state);
+  const state = useCameraNavigationStore((navigation) => navigation.phase);
   return (
     <section className="camera-test-controls" aria-label="Development camera controls">
       <span className="camera-test-controls__status">CAMERA / {state}</span>
@@ -55,6 +56,8 @@ function CameraTestControls() {
 }
 
 export default function SceneCanvas({ onContextLost }: SceneCanvasProps) {
+  const markReady = useCameraNavigationStore((state) => state.sceneReady);
+  useEffect(() => { markReady(); }, [markReady]);
   const quality = useExperienceStore((state) => state.cinematicQuality);
   const qualityProfile = cinematicQualityProfiles[quality];
 
@@ -74,6 +77,7 @@ export default function SceneCanvas({ onContextLost }: SceneCanvasProps) {
       fallback={<SceneFallback />}
     >
       <ContextLifecycle onContextLost={onContextLost} />
+      <NavigationInputController />
       <CameraRig />
       <CinematicPostprocessing quality={quality} />
       <Suspense fallback={<SceneAssetLoading />}>

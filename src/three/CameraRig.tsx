@@ -27,7 +27,7 @@ export function CameraRig() {
   const width = useThree((state) => state.size.width);
   const invalidate = useThree((state) => state.invalidate);
   const isCompact = width < 640;
-  const phase = useCameraNavigationStore((state) => state.state);
+  const phase = useCameraNavigationStore((state) => state.phase);
   const request = useCameraNavigationStore((state) => state.request);
   const completeRequest = useCameraNavigationStore((state) => state.completeRequest);
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);

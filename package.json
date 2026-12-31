@@ -8,7 +8,8 @@
     "start": "next start",
     "validate:city": "node scripts/validate-city.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:navigation": "node scripts/validate-navigation.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

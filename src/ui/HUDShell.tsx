@@ -6,6 +6,7 @@ import { GlassPanel } from "./GlassPanel";
 import { HUDLabel } from "./HUDLabel";
 import { SectionHeading } from "./SectionHeading";
 import { StatusIndicator } from "./StatusIndicator";
+import { NavigationStatus } from "./NavigationStatus";
 
 export function HUDShell({ background }: { background?: ReactNode }) {
   return (
@@ -14,7 +15,7 @@ export function HUDShell({ background }: { background?: ReactNode }) {
       <div className="hud-frame">
         <header className="hud-topbar">
           <div className="hud-brand" aria-label="NEO CITY">NEO<span>{"//"}</span>CITY</div>
-          <HUDLabel>Portfolio interface / Phase 11</HUDLabel>
+          <HUDLabel>Portfolio interface / Phase 12</HUDLabel>
           <StatusIndicator status="online" label="City preview active" />
         </header>
 
@@ -29,13 +30,13 @@ export function HUDShell({ background }: { background?: ReactNode }) {
           <GlassPanel id="system-status" className="system-panel" role="region" aria-labelledby="system-heading">
             <div className="system-panel__header">
               <HUDLabel>System overview</HUDLabel>
-              <span className="system-panel__code">NC / 11</span>
+              <span className="system-panel__code">NC / 12</span>
             </div>
             <SectionHeading
               id="system-heading"
               eyebrow="Current phase"
               title="Landmark navigation ready."
-              description="Select a landmark to focus the city. Portfolio content panels will follow in a later phase."
+              description="Navigation, camera, loading, and fallback states are coordinated by the application state machine."
             />
             <div className="system-row">
               <span className="system-row__name">World status</span>
@@ -53,7 +54,7 @@ export function HUDShell({ background }: { background?: ReactNode }) {
         </div>
 
         <footer className="hud-footer">
-          <span className="hud-footer__text">Landmark focus / ready</span>
+          <NavigationStatus />
           <span className="hud-footer__text">A digital world built by an engineer.</span>
         </footer>
       </div>

@@ -4,6 +4,15 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 12 — Application navigation state machine
+
+- [x] Add typed Booting, Overview, Flying to building, Building focused, Returning to overview, and Fallback mode states with explicit allowed destination phases.
+- [x] Coordinate selected/hovered landmarks, versioned camera requests, scene loading, and fallback in one Zustand store.
+- [x] Reject focus while booting/fallback and ignore stale camera completion callbacks by revision and expected phase.
+- [x] Route direct landmark navigation, Escape, and browser Back through the camera navigation API; rapid focus input replaces the prior request.
+- [x] Keep the HUD status synchronized with navigation and announce loading status; portfolio panel visibility remains disabled until panels exist.
+- [x] Add Node-based automated transition checks and document the state architecture in `docs/NAVIGATION_ARCHITECTURE.md`.
+
 ### Phase 11 — Landmark building interaction
 
 - [x] Add shared hovered and selected landmark IDs to the city interaction store.
@@ -123,7 +132,7 @@ Updated: 2026-12-31
 - The default is balanced quality. Zustand `cinematicQuality` and `setCinematicQuality` provide a shared runtime setting for low, balanced, or cinematic profiles.
 - `cameraNavigation` uses a Zustand request/state store. `CameraRig` is the only scripted camera writer; OrbitControls is overview-only and disabled for scripted moves.
 - `cameraPath.ts` verifies camera endpoints against padded building volumes and creates lift/cruise/descend waypoints above all roofs and rooftop clearance. Interruptions start a new route from the current safe camera position.
-- `useCityInteractionStore` owns hovered/selected IDs. Only one simplified invisible bounds mesh per landmark receives pointer/touch events; hover feedback uses a shared emissive wireframe overlay and Drei `Html` name tag.
+- The app navigation store owns hovered/selected IDs alongside the state machine and camera request; `useCityInteractionStore` is a compatibility alias. Only one simplified invisible bounds mesh per landmark receives pointer/touch events; hover feedback uses a shared emissive wireframe overlay and Drei `Html` name tag.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -134,8 +143,8 @@ Updated: 2026-12-31
 ## Unresolved decisions
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
-- Portfolio panel behavior, mobile framing, and accessible DOM equivalents still need design decisions before Phase 12.
-- Frame-time and accessibility targets for full portfolio interactions still need to be set before Phase 12.
+- Portfolio panel behavior, mobile framing, and accessible DOM equivalents still need design decisions before portfolio content work.
+- Frame-time and accessibility targets for full portfolio interactions still need to be set before portfolio content work.
 - Whole-city instanced batches trade fine-grained frustum culling for low draw-call count. Device profiling will determine whether spatial chunks are needed.
 - Landmark details add a small number of authored mesh draws; ten facade window grids use instancing. GLBs should use the landmark origin at ground center and match configured world-unit dimensions.
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
@@ -174,3 +183,6 @@ Phase 09 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint
 Phase 10 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Static city validation checks all landmark and responsive overview destinations against padded building bounds, samples the permitted overview orbit, and constructs safe routes in both directions for all landmarks. Browser animation feel and reduced-motion behavior still require manual review.
 
 Phase 11 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Interaction is limited to the five registry-backed landmark hitboxes; repeated same-target focus requests are ignored and R3F click travel over 8 px is discarded. Browser mouse/touch gestures, cursor styling, and raycast occlusion still need manual visual/input review.
+
+
+Phase 12 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Automated navigation assertions cover boot gating, focus and return, stale completion rejection, rapid focus replacement, fallback gating, and retry. Browser Back/Escape history behavior, actual GSAP interruption timing, and screen reader announcements still need manual browser verification; browser input/render verification remains unavailable in this environment.

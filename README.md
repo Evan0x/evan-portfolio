@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 11 adds landmark hover, selection, visual highlighting, and camera focus using stable registry IDs. Portfolio panels and project content are not implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 12 adds a typed navigation state machine coordinating landmark selection, camera transitions, loading, fallback, Escape, and browser Back. Portfolio panels and project content are not implemented.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ npm run validate:city
 | `src/ui` | Accessible HTML interface and visual presentation |
 | `src/styles` | Shared design tokens for color, type, spacing, borders, glow, motion, and layers |
 | `src/three` | Client-only R3F canvas, scene rendering, capability gate, and fallbacks |
-| `src/state` | Shared Zustand state for experience-level interactions |
+| `src/state` | Zustand application navigation and experience state, plus the pure transition machine |
 | `src/config` | Site-wide settings and typed city configuration, registry, and layout generation |
 | `src/config/assets` | Typed provenance and optimization manifest for project assets |
 | `src/hooks` | Reusable browser and interaction hooks |
@@ -53,7 +53,7 @@ npm run validate:city
 - `generateStreetPlan.ts` derives aligned intersection and street-detail instance data from the typed road configuration; the right-of-way is reserved by the seeded city layout generator.
 - `CinematicPostprocessing` uses the installed Three.js add-on composer, thresholded bloom, a restrained vignette, and `OutputPass` tone mapping. `cinematicQualityProfiles` exposes low, balanced, and cinematic costs through Zustand state.
 - `cameraNavigation` is the reusable camera API for focusing landmarks, returning to overview, and cancelling into a safe return. The controller checks building clearance and uses a roof-high cruise route.
-- `useCityInteractionStore` shares hovered and selected landmark IDs. Only simplified landmark bounds handle pointer/touch input; decorative skyline and facade geometry remain non-interactive.
+- `navigationMachine.ts` defines explicit valid app navigation phases and rejects stale camera completion revisions. `useCameraNavigationStore` coordinates hover, selection, camera requests, loading, and fallback. Only simplified landmark bounds handle pointer/touch input; decorative skyline and facade geometry remain non-interactive.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.
@@ -62,4 +62,5 @@ npm run validate:city
 - Portfolio entries stay in `src/data` so real project details can be added without coupling content to scene geometry.
 
 See [docs/CITY_ARCHITECTURE.md](docs/CITY_ARCHITECTURE.md) for the coordinate contract and scene tree, [docs/ROADMAP.md](docs/ROADMAP.md) for planned phases, and [docs/PROGRESS.md](docs/PROGRESS.md) for current status and open decisions.
+See [docs/NAVIGATION_ARCHITECTURE.md](docs/NAVIGATION_ARCHITECTURE.md) for state transitions, input behavior, and stale animation handling.
 See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) for Blender import, manifest, and performance recommendations.

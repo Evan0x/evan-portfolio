@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import Module from "node:module";
+import path from "node:path";
+import ts from "typescript";
+
+const sourcePath = path.resolve("src/state/navigationMachine.ts");
+const source = fs.readFileSync(sourcePath, "utf8");
+const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const loaded = new Module(sourcePath);
+loaded.filename = sourcePath;
+loaded.paths = Module._nodeModulePaths(path.dirname(sourcePath));
+loaded._compile(output, sourcePath);
+const { initialNavigationState, transitionNavigation } = loaded.exports;
+const focus = (state, id, revision) => transitionNavigation(state, { type: "FOCUS_BUILDING", landmarkId: id, revision });
+const arrive = (state, revision) => transitionNavigation(state, { type: "CAMERA_ARRIVED", revision });
+const back = (state, revision) => transitionNavigation(state, { type: "RETURN_TO_OVERVIEW", revision });
+const returned = (state, revision) => transitionNavigation(state, { type: "CAMERA_RETURNED", revision });
+
+let state = initialNavigationState;
+assert.equal(state.phase, "booting");
+assert.equal(focus(state, "central-hq", 1), state, "cannot focus before scene readiness");
+state = transitionNavigation(state, { type: "SCENE_READY" });
+assert.equal(state.phase, "overview");
+state = focus(state, "central-hq", 1);
+assert.equal(state.phase, "flying-to-building");
+state = arrive(state, 1);
+assert.equal(state.phase, "building-focused");
+state = back(state, 2);
+assert.equal(state.phase, "returning-to-overview");
+assert.equal(returned(state, 1), state, "stale return completion is ignored");
+state = returned(state, 2);
+assert.equal(state.phase, "overview");
+assert.equal(state.selectedLandmarkId, null);
+
+state = focus(state, "engineering-tower", 3);
+state = focus(state, "ai-research-lab", 4);
+assert.equal(state.selectedLandmarkId, "ai-research-lab", "latest rapid focus wins");
+assert.equal(arrive(state, 3), state, "interrupted animation completion is ignored");
+state = arrive(state, 4);
+assert.equal(state.phase, "building-focused");
+state = transitionNavigation(state, { type: "SCENE_FALLBACK", reason: "test fallback" });
+assert.equal(state.phase, "fallback-mode");
+assert.equal(focus(state, "central-hq", 6), state, "fallback blocks camera navigation");
+state = transitionNavigation(state, { type: "RETRY" });
+assert.equal(state.phase, "booting");
+console.log("Navigation state validation passed (boot, focus, return, stale completion, rapid input, fallback, retry).");

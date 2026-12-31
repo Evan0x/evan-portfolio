@@ -22,7 +22,6 @@ export function LandmarkInteractionTarget({ id }: { readonly id: LandmarkId }) {
   const isSelected = useCityInteractionStore((state) => state.selectedLandmarkId === id);
   const setHovered = useCityInteractionStore((state) => state.setHoveredLandmark);
   const clearHovered = useCityInteractionStore((state) => state.clearHoveredLandmark);
-  const selectLandmark = useCityInteractionStore((state) => state.selectLandmark);
   useEffect(() => {
     const previousCursor = document.body.style.cursor;
     document.body.style.cursor = isHovered ? "pointer" : "";
@@ -49,10 +48,9 @@ export function LandmarkInteractionTarget({ id }: { readonly id: LandmarkId }) {
           if (event.delta > MAX_CLICK_DRAG_DISTANCE) return;
 
           const navigation = useCameraNavigationStore.getState();
-          if (navigation.focusedLandmarkId === id
-            && (navigation.state === "transitioning" || navigation.state === "building-focus")) return;
+          if (navigation.selectedLandmarkId === id
+            && (navigation.phase === "flying-to-building" || navigation.phase === "building-focused")) return;
 
-          selectLandmark(id);
           cameraNavigation.focusBuilding(id);
         }}
       >
