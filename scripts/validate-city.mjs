@@ -15,6 +15,7 @@ try {
     join(sourceRoot, "generateCityLayout.ts"),
     join(sourceRoot, "generateSkyline.ts"),
     join(sourceRoot, "generateStreetPlan.ts"),
+    join(sourceRoot, "cameraPath.ts"),
   ], {
     module: ts.ModuleKind.CommonJS,
     moduleResolution: ts.ModuleResolutionKind.Node10,
@@ -40,6 +41,7 @@ try {
   const { cityLayout, generateCityLayout } = require(join(outputRoot, "generateCityLayout.js"));
   const { skylinePlan, generateSkylinePlan } = require(join(outputRoot, "generateSkyline.js"));
   const { streetPlan, generateStreetPlan } = require(join(outputRoot, "generateStreetPlan.js"));
+  const { createSafeCameraWaypoints, isCameraPositionClear } = require(join(outputRoot, "cameraPath.js"));
   const { cityConfig } = require(join(outputRoot, "cityConfig.js"));
   const { buildingRegistry, landmarkIds } = require(join(outputRoot, "buildingRegistry.js"));
 
@@ -124,12 +126,49 @@ try {
     assert.ok(landmark.position.y >= bounds.center.y - bounds.dimensions.height / 2, `${id} interaction bounds start above the building base`);
     assert.ok(landmark.position.y + landmark.dimensions.height <= bounds.center.y + bounds.dimensions.height / 2, `${id} interaction bounds miss the building crown`);
     assert.ok(landmark.cameraDestination.position && landmark.cameraDestination.target, `${id} camera destination is required`);
+    assert.ok(isCameraPositionClear(landmark.cameraDestination.position, cityLayout.buildings), `${id} camera destination must clear all building volumes`);
+    const route = createSafeCameraWaypoints(
+      [cityConfig.camera.overview.position.x, cityConfig.camera.overview.position.y, cityConfig.camera.overview.position.z],
+      [landmark.cameraDestination.position.x, landmark.cameraDestination.position.y, landmark.cameraDestination.position.z],
+      cityLayout.buildings,
+    );
+    assert.ok(route[0][1] > landmark.dimensions.height, `${id} transit route must rise above building roofs`);
+    assert.deepEqual(route[2], [landmark.cameraDestination.position.x, landmark.cameraDestination.position.y, landmark.cameraDestination.position.z]);
     assert.ok(landmark.modelAsset === undefined || landmark.modelAsset.kind === "model", `${id} model replacement must reference a model asset`);
     for (const axis of ["x", "y", "z"]) {
       const target = landmark.cameraDestination.target[axis];
       const center = bounds.center[axis];
       const extent = bounds.dimensions[axis === "x" ? "width" : axis === "y" ? "height" : "depth"] / 2;
       assert.ok(target >= center - extent && target <= center + extent, `${id} camera target must fall inside its future interaction bounds`);
+    }
+  }
+  for (const overview of [cityConfig.camera.overview, cityConfig.camera.compact]) {
+    assert.ok(isCameraPositionClear(overview.position, cityLayout.buildings), "overview cameras must clear all buildings");
+    for (const id of landmarkIds) {
+      const destination = buildingRegistry[id].cameraDestination.position;
+      createSafeCameraWaypoints(
+        [overview.position.x, overview.position.y, overview.position.z],
+        [destination.x, destination.y, destination.z],
+        cityLayout.buildings,
+      );
+      createSafeCameraWaypoints(
+        [destination.x, destination.y, destination.z],
+        [overview.position.x, overview.position.y, overview.position.z],
+        cityLayout.buildings,
+      );
+    }
+    // OrbitControls stays on a sphere outside the building districts.
+    for (let azimuthStep = 0; azimuthStep < 24; azimuthStep += 1) {
+      for (const polar of [0.9, 1.04, 1.18]) {
+        const azimuth = azimuthStep / 24 * Math.PI * 2;
+        const radius = 48;
+        const orbitPosition = {
+          x: radius * Math.sin(polar) * Math.sin(azimuth),
+          y: radius * Math.cos(polar),
+          z: radius * Math.sin(polar) * Math.cos(azimuth),
+        };
+        assert.ok(isCameraPositionClear(orbitPosition, cityLayout.buildings), "limited overview orbit must remain outside building volumes");
+      }
     }
   }
   const windows = Object.entries(skylinePlan.batches)

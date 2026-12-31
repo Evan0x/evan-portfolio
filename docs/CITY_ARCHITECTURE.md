@@ -99,6 +99,14 @@ HUDShell (server-rendered DOM)
 
 The canvas is a background layer and has no building event handlers. R3F owns declarative mesh resources; the city layout and skyline plan are pure data. The existing loading, error, WebGL, and context-loss fallbacks remain outside the scene data model.
 
+## Camera navigation
+
+`src/state/useCameraNavigationStore.ts` exports the reusable `cameraNavigation` API. `focusBuilding(id, options)` reads the landmark's registry destination; `returnToOverview(options)` resets to the responsive overview pose; `cancelTransition()` interrupts the current GSAP tween and requests a safe overview route. Options set a duration in seconds and any GSAP ease string. Store phases are `overview`, `transitioning`, `building-focus`, and `returning`.
+
+`CameraRig` is the only scripted camera writer. A route lifts to a plane above the tallest building plus rooftop clearance, cruises horizontally, then descends to the checked destination. `cameraPath.ts` rejects endpoints inside padded building volumes. The overview OrbitControls is pan-disabled, distance- and polar-limited to remain outside the generated skyline, and disabled for all scripted transitions. New requests kill the old timeline before animating from the current camera pose. Reduced-motion users get a collision-checked direct placement without an animated route.
+
+Development builds show temporary landmark focus buttons and an overview reset. They are omitted from production bundles' rendered interface.
+
 ## Performance considerations
 
 - The current plan has **45 buildings**: five authored landmarks and forty background buildings. Background geometry currently has 413 lit window instances and 980 total skyline instances in 9 instanced batches. Landmark window grids add 390 lit windows in 10 more instanced meshes. The street plan adds 432 instances in 17 instanced layers. The ground plane is one additional mesh. These are geometry counts, not measured browser draw calls.
@@ -107,6 +115,7 @@ The canvas is a background layer and has no building event handlers. R3F owns de
 - Matrices and bounding spheres are uploaded once when a batch mounts, then production uses R3F demand rendering. DPR remains capped at 1.5; no shadow maps, bloom pass, animated windows, or per-building lights are allocated.
 - Whole-city batches have broad bounding spheres. They reduce draw calls but limit fine-grained frustum culling. Spatially chunk the batches if the city grows substantially or mobile GPU profiling shows a cost.
 - Street geometry uses one instanced batch per category. The current street plan has 432 instances; its asphalt segments have been split around intersection tiles and checked for plan-view overlap.
+- Camera validation checks every landmark and overview destination, routes both directions, and samples the constrained overview orbit against padded building volumes. Transit altitude clears the maximum building top plus additional roof clearance.
 - Balanced quality uses bloom at 0.8 effect pixel ratio and 1.2 Canvas pixel ratio; cinematic uses 1.0 and 1.5. Low quality skips postprocessing and caps Canvas pixel ratio at 1.0. Bloom thresholds and strength remain deliberately modest.
 - `npm run validate:city` enforces fewer than 5,000 background instances and no more than 10 active background batches; it also checks the landmark identity, architecture uniqueness, future bounds, and camera targets. Real frame time, GPU memory, and visual density still need device profiling.
 

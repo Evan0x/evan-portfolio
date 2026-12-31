@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 09 adds a cinematic nighttime render with emissive neon, distance fog, tone mapping, restrained bloom, and quality presets. Procedural geometry remains active, and landmark interactions are not enabled.
+An immersive cyberpunk personal portfolio in progress. Phase 10 adds a reusable, collision-aware cinematic camera controller with GSAP transitions, overview orbit limits, and reduced-motion handling. Building click interactions remain disabled.
 
 ## Getting started
 
@@ -52,6 +52,7 @@ npm run validate:city
 - `src/three/assets` provides cached GLB/glTF loading, asset preloading, normalization, transform overrides, Suspense, and error fallbacks. No model URLs are assigned until licensed local files are supplied.
 - `generateStreetPlan.ts` derives aligned intersection and street-detail instance data from the typed road configuration; the right-of-way is reserved by the seeded city layout generator.
 - `CinematicPostprocessing` uses the installed Three.js add-on composer, thresholded bloom, a restrained vignette, and `OutputPass` tone mapping. `cinematicQualityProfiles` exposes low, balanced, and cinematic costs through Zustand state.
+- `cameraNavigation` is the reusable camera API for focusing landmarks, returning to overview, and cancelling into a safe return. The controller checks building clearance and uses a roof-high cruise route.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.

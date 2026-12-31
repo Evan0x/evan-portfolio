@@ -47,13 +47,20 @@
 - Build visual depth from foreground street elements through the existing district skyline and landmarks.
 - Reserve road and sidewalk right-of-way during deterministic building placement.
 
-## Phase 09 — Cinematic nighttime environment (current)
+## Phase 09 — Cinematic nighttime environment (complete)
 
 - Set restrained night lighting, blue/purple emissive materials, and configurable atmospheric fog.
 - Add selective bloom, filmic tone mapping, subtle vignette, and wet-look surfaces.
 - Provide quality profiles that reduce or disable postprocessing costs.
 
-## Phase 10 — Portfolio content, interaction, and motion
+## Phase 10 — Cinematic camera controller (complete)
+
+- Add overview, transition, building-focus, and return states with a reusable navigation API.
+- Animate camera position and look target with configurable GSAP duration/easing and reduced-motion handling.
+- Constrain orbit and route camera transitions above building bounds.
+- Add temporary development controls for every landmark destination.
+
+## Phase 11 — Portfolio content, interaction, and motion (current)
 
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
@@ -61,7 +68,7 @@
 - Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
 
-## Phase 11 — Release readiness
+## Phase 12 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

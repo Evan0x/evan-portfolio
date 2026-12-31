@@ -4,6 +4,17 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 10 — Cinematic camera controller
+
+- [x] Add a reusable `cameraNavigation` API for landmark focus, overview return, and safe cancellation.
+- [x] Track overview, transitioning, building-focus, and returning states in Zustand.
+- [x] Animate camera position, look target, and field of view with configurable GSAP duration/easing.
+- [x] Route through lift/cruise/descend waypoints above the tallest roof; validate clear endpoints.
+- [x] Limit overview orbit outside building volumes and disable OrbitControls during focus/return tweens.
+- [x] Honor reduced-motion preference with a direct, collision-checked camera placement.
+- [x] Add development-only controls for each landmark and overview reset.
+- [x] Kill interrupted GSAP timelines and clean up on unmount.
+
 ### Phase 08 — Urban environment and street network
 
 - [x] Split the configured road corridors into asphalt segments and dedicated intersection tiles with no plan-view overlap.
@@ -99,6 +110,8 @@ Updated: 2026-12-31
 - Intersection asphalt uses unique tiles, while road and sidewalk segments stop at junction bounds to avoid visible coplanar overlap. Repeated street pieces are instanced in category batches.
 - `CinematicPostprocessing` imports Three.js postprocessing add-ons from the installed Three version. Its composer is created only for balanced/cinematic quality and is disposed on quality changes/unmount.
 - The default is balanced quality. Zustand `cinematicQuality` and `setCinematicQuality` provide a shared runtime setting for low, balanced, or cinematic profiles.
+- `cameraNavigation` uses a Zustand request/state store. `CameraRig` is the only scripted camera writer; OrbitControls is overview-only and disabled for scripted moves.
+- `cameraPath.ts` verifies camera endpoints against padded building volumes and creates lift/cruise/descend waypoints above all roofs and rooftop clearance. Interruptions start a new route from the current safe camera position.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -118,6 +131,7 @@ Updated: 2026-12-31
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
 - GLB/glTF loading currently uses Drei's default loader configuration. Draco, Meshopt, and KTX2/Basis decoder setup remains unresolved until real assets and target-device needs are known.
 - The current `@react-three/postprocessing` release resolves to `postprocessing@6.39.6`, whose declared Three peer range is `<0.188.0`; it conflicts with the project's Three 0.188.0. No dependency was forced or downgraded. Three's bundled `EffectComposer`, `UnrealBloomPass`, `ShaderPass`, and `OutputPass` are used instead.
+- Browser motion, OrbitControls input feel, and reduced-motion behavior still need a real browser/device review. Development controls are temporary and are not included in production.
 - Browser GPU rendering, viewport screenshots, and simulated context loss remain unverified because Computer Use permissions were unavailable in this session. The build and HTTP response cannot prove browser WebGL behavior.
 
 ## Validation
@@ -144,3 +158,5 @@ Phase 07 asset-pipeline validation: `npm run validate:city`, `npm run typecheck`
 Phase 08 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The deterministic plan contains 45 buildings, four intersections, 432 street instances across 17 categories, and 980 background skyline instances across nine categories. Validation confirms no building/road-sidewalk right-of-way overlap and no asphalt plan-view overlap. Browser GPU rendering, frame time, and material reflectance remain unverified without a browser/device rendering pass; asphalt uses a metallic low-roughness material but no reflection probe or planar reflection.
 
 Phase 09 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The scene uses one directional key light and one district accent point light; neon emission is material-driven. The high-quality visual result still needs browser and device review because automated build validation cannot assess bloom balance, fog depth, or reflective appearance. Low quality skips postprocessing; balanced/cinematic profiles use Three.js's bundled composer add-ons.
+
+Phase 10 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Static city validation checks all landmark and responsive overview destinations against padded building bounds, samples the permitted overview orbit, and constructs safe routes in both directions for all landmarks. Browser animation feel and reduced-motion behavior still require manual review.

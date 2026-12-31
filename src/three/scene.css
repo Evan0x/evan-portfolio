@@ -12,6 +12,17 @@
   height: 100%;
 }
 
+.scene-canvas-shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-canvas-shell > div:first-child,
+.scene-canvas-shell canvas {
+  pointer-events: auto;
+}
+
 .scene-loading,
 .scene-fallback {
   position: absolute;
@@ -47,4 +58,63 @@
   letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
+}
+
+.camera-test-controls {
+  position: absolute;
+  z-index: var(--z-overlay);
+  bottom: 1.25rem;
+  left: var(--page-gutter);
+  display: grid;
+  gap: 0.65rem;
+  max-width: min(42rem, calc(100vw - 2 * var(--page-gutter)));
+  padding: 0.75rem;
+  border: 1px solid rgba(104, 232, 237, 0.25);
+  border-radius: var(--radius-sm);
+  background: rgba(5, 8, 15, 0.88);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  backdrop-filter: blur(12px);
+}
+
+.camera-test-controls__status {
+  color: var(--color-cyan);
+  font-family: var(--font-data);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.camera-test-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.camera-test-controls button {
+  min-height: 2rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(117, 148, 191, 0.28);
+  border-radius: 0.25rem;
+  background: rgba(20, 30, 47, 0.9);
+  color: var(--color-ink);
+  font-family: var(--font-data);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.camera-test-controls button:hover,
+.camera-test-controls button:focus-visible {
+  border-color: var(--color-cyan);
+  outline: none;
+  color: var(--color-cyan);
+}
+
+@media (max-width: 640px) {
+  .camera-test-controls {
+    right: var(--page-gutter);
+    bottom: 0.75rem;
+    left: var(--page-gutter);
+  }
 }
