@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone connects city districts with optimized, configured urban infrastructure. Keep interactions disabled until a later task requests them.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a restrained cinematic night render with configurable postprocessing quality. Keep interactions disabled until a later task requests them.
 
 ## Boundaries
 

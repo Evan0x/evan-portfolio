@@ -81,7 +81,7 @@ export function Ring({ position, radius, tube, color }: { position: Vec3; radius
   return (
     <mesh position={position} rotation={[Math.PI / 2, 0, 0]}>
       <torusGeometry args={[radius, tube, 6, 32]} />
-      <meshBasicMaterial color={color} toneMapped={false} />
+      <meshStandardMaterial color="#24213b" emissive={color} emissiveIntensity={1.55} metalness={0.04} roughness={0.35} />
     </mesh>
   );
 }
@@ -137,7 +137,7 @@ export function WindowGrid({
     <group position={position}>
       <instancedMesh ref={meshRef} args={[undefined, undefined, columns * rows]}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshBasicMaterial color={color} toneMapped={false} />
+        <meshStandardMaterial color="#263447" emissive={color} emissiveIntensity={1.4} metalness={0.02} roughness={0.4} />
       </instancedMesh>
     </group>
   );
@@ -171,6 +171,7 @@ export function Signage({
         position={[0, 0, 0.08]}
       >
         {label}
+        <meshStandardMaterial color="#ffffff" emissive={color} emissiveIntensity={1.8} metalness={0} roughness={0.35} />
       </Text>
     </group>
   );

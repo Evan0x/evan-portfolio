@@ -38,7 +38,16 @@ function StreetMaterial({ layer }: { readonly layer: StreetLayer }) {
     return <meshStandardMaterial color={colors[layer]} metalness={0.58} roughness={0.24} />;
   }
   if (["lane-marking", "crosswalk", "streetlight-head", "signal-red", "signal-amber", "signal-green", "billboard-panel"].includes(layer)) {
-    return <meshBasicMaterial color={colors[layer]} toneMapped={false} />;
+    const intensity = layer === "crosswalk" ? 0.65 : layer === "lane-marking" ? 1.1 : layer === "billboard-panel" ? 1.8 : 1.35;
+    return (
+      <meshStandardMaterial
+        color="#1b2534"
+        emissive={colors[layer]}
+        emissiveIntensity={intensity}
+        metalness={0.08}
+        roughness={0.4}
+      />
+    );
   }
   return <meshStandardMaterial color={colors[layer]} metalness={0.62} roughness={layer === "sidewalk" ? 0.72 : 0.4} />;
 }

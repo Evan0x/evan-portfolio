@@ -47,18 +47,21 @@
 - Build visual depth from foreground street elements through the existing district skyline and landmarks.
 - Reserve road and sidewalk right-of-way during deterministic building placement.
 
-## Phase 09 — Portfolio content, interaction, and motion (current)
+## Phase 09 — Cinematic nighttime environment (current)
+
+- Set restrained night lighting, blue/purple emissive materials, and configurable atmospheric fog.
+- Add selective bloom, filmic tone mapping, subtle vignette, and wet-look surfaces.
+- Provide quality profiles that reduce or disable postprocessing costs.
+
+## Phase 10 — Portfolio content, interaction, and motion
 
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
 - Set a performance budget and accessibility targets before interactive scene work begins.
 - Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
-- Connect GSAP transitions to UI and camera behavior.
-- Honor reduced-motion preferences and add keyboard and touch controls.
-- Profile load time, frame rate, memory, and mobile GPU behavior.
 
-## Phase 10 — Release readiness
+## Phase 11 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

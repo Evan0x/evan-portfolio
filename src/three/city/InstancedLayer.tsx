@@ -23,7 +23,15 @@ function LayerMaterial({ layer }: { layer: SkylineLayer }) {
     return <meshStandardMaterial color={layerColors.shell} metalness={0.38} roughness={0.5} />;
   }
   if (layer.startsWith("window-") || layer.startsWith("accent-")) {
-    return <meshBasicMaterial color={layerColors[layer]} toneMapped={false} />;
+    return (
+      <meshStandardMaterial
+        color="#273447"
+        emissive={layerColors[layer]}
+        emissiveIntensity={layer.startsWith("window-") ? 1.45 : 1.65}
+        metalness={0.05}
+        roughness={0.42}
+      />
+    );
   }
   return <meshStandardMaterial color={layerColors[layer]} metalness={0.22} roughness={0.72} />;
 }

@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 08 connects the districts with generated roads, sidewalks, crossings, street fixtures, and elevated walkways. Procedural landmarks remain active, and landmark interactions are not enabled.
+An immersive cyberpunk personal portfolio in progress. Phase 09 adds a cinematic nighttime render with emissive neon, distance fog, tone mapping, restrained bloom, and quality presets. Procedural geometry remains active, and landmark interactions are not enabled.
 
 ## Getting started
 
@@ -51,6 +51,7 @@ npm run validate:city
 - `src/three/landmarks` contains authored landmark forms built from shared architectural parts. Registry metadata supplies stable IDs, future interaction bounds, camera destinations, and an optional GLB reference slot.
 - `src/three/assets` provides cached GLB/glTF loading, asset preloading, normalization, transform overrides, Suspense, and error fallbacks. No model URLs are assigned until licensed local files are supplied.
 - `generateStreetPlan.ts` derives aligned intersection and street-detail instance data from the typed road configuration; the right-of-way is reserved by the seeded city layout generator.
+- `CinematicPostprocessing` uses the installed Three.js add-on composer, thresholded bloom, a restrained vignette, and `OutputPass` tone mapping. `cinematicQualityProfiles` exposes low, balanced, and cinematic costs through Zustand state.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
 - The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.

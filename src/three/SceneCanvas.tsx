@@ -3,10 +3,14 @@
 import { Canvas } from "@react-three/fiber";
 import { Html, Stats } from "@react-three/drei";
 import { Suspense } from "react";
+import { ACESFilmicToneMapping } from "three";
 
 import { cityConfig } from "@/config/city/cityConfig";
+import { cinematicQualityProfiles } from "@/config/rendering/cinematicQuality";
+import { useExperienceStore } from "@/state/useExperienceStore";
 
 import { CameraRig } from "./CameraRig";
+import { CinematicPostprocessing } from "./CinematicPostprocessing";
 import { ContextLifecycle } from "./ContextLifecycle";
 import { Scene } from "./Scene";
 import { SceneFallback } from "./SceneFallback";
@@ -31,16 +35,26 @@ function SceneAssetLoading() {
 }
 
 export default function SceneCanvas({ onContextLost }: SceneCanvasProps) {
+  const quality = useExperienceStore((state) => state.cinematicQuality);
+  const qualityProfile = cinematicQualityProfiles[quality];
+
   return (
     <Canvas
       camera={camera}
-      dpr={[1, 1.5]}
+      dpr={qualityProfile.pixelRatio}
       frameloop={isDevelopment ? "always" : "demand"}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+      gl={{
+        antialias: true,
+        alpha: false,
+        powerPreference: "high-performance",
+        toneMapping: ACESFilmicToneMapping,
+        toneMappingExposure: 0.9,
+      }}
       fallback={<SceneFallback />}
     >
       <ContextLifecycle onContextLost={onContextLost} />
       <CameraRig />
+      <CinematicPostprocessing quality={quality} />
       <Suspense fallback={<SceneAssetLoading />}>
         <Scene />
       </Suspense>

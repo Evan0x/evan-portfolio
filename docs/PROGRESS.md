@@ -13,6 +13,15 @@ Updated: 2026-12-31
 - [x] Use low-roughness metallic asphalt for a reflective-looking surface without adding a reflection render pass.
 - [x] Validate deterministic street plans, intersection count, finite transforms, instance presence, and non-overlapping asphalt.
 
+### Phase 09 — Cinematic nighttime environment
+
+- [x] Reduce global night fill and use one restrained district accent light instead of adding lights to each building.
+- [x] Apply ACES filmic tone mapping and atmospheric fog with quality-specific distance settings.
+- [x] Convert skyline windows, neon accents, landmark windows/signs, traffic signals, and billboards to restrained emissive materials.
+- [x] Add thresholded Unreal bloom and subtle vignette through the version-matched Three.js composer.
+- [x] Add low, balanced, and cinematic profiles controlling DPR, effect resolution, bloom, vignette, and fog.
+- [x] Keep low quality on the native render path with no composer or bloom pass.
+
 ### Phase 07 — Production-oriented 3D asset pipeline
 
 - [x] Add Drei `useGLTF` model loading for local GLB and glTF assets with Suspense and a procedural load/error fallback.
@@ -88,6 +97,8 @@ Updated: 2026-12-31
 - `src/config/assets/assetManifest.ts` is the provenance ledger; empty local placeholders do not imply third-party sourcing or licensing.
 - `generateStreetPlan.ts` derives urban infrastructure from `Road` config. Road placement reserves asphalt plus both sidewalks to keep buildings outside the street right-of-way.
 - Intersection asphalt uses unique tiles, while road and sidewalk segments stop at junction bounds to avoid visible coplanar overlap. Repeated street pieces are instanced in category batches.
+- `CinematicPostprocessing` imports Three.js postprocessing add-ons from the installed Three version. Its composer is created only for balanced/cinematic quality and is disposed on quality changes/unmount.
+- The default is balanced quality. Zustand `cinematicQuality` and `setCinematicQuality` provide a shared runtime setting for low, balanced, or cinematic profiles.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -98,14 +109,15 @@ Updated: 2026-12-31
 ## Unresolved decisions
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
-- The city interaction model, mobile fallback, and visual references need design decisions before Phase 07 interaction work.
-- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 07 interaction work.
+- The city interaction model, mobile fallback, and visual references need design decisions before Phase 10 interaction work.
+- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 10 interaction work.
 - Whole-city instanced batches trade fine-grained frustum culling for low draw-call count. Device profiling will determine whether spatial chunks are needed.
 - Landmark details add a small number of authored mesh draws; ten facade window grids use instancing. GLBs should use the landmark origin at ground center and match configured world-unit dimensions.
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
 - Next's current lint dependency chain has peer ranges capped at ESLint 9. The project uses ESLint 9.39.5 for a valid dependency tree; revisit ESLint 10 after those plugins add support. npm marks ESLint 9 as deprecated.
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
 - GLB/glTF loading currently uses Drei's default loader configuration. Draco, Meshopt, and KTX2/Basis decoder setup remains unresolved until real assets and target-device needs are known.
+- The current `@react-three/postprocessing` release resolves to `postprocessing@6.39.6`, whose declared Three peer range is `<0.188.0`; it conflicts with the project's Three 0.188.0. No dependency was forced or downgraded. Three's bundled `EffectComposer`, `UnrealBloomPass`, `ShaderPass`, and `OutputPass` are used instead.
 - Browser GPU rendering, viewport screenshots, and simulated context loss remain unverified because Computer Use permissions were unavailable in this session. The build and HTTP response cannot prove browser WebGL behavior.
 
 ## Validation
@@ -130,3 +142,5 @@ Phase 06 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint
 Phase 07 asset-pipeline validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The model loader is typechecked and production-built, but no real GLB/glTF files are present to exercise decoder, normalization, material, or rendering behavior in-browser. No third-party files were downloaded and no model references were enabled; procedural landmark forms remain active. Draco, Meshopt, and KTX2/Basis support is not configured.
 
 Phase 08 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The deterministic plan contains 45 buildings, four intersections, 432 street instances across 17 categories, and 980 background skyline instances across nine categories. Validation confirms no building/road-sidewalk right-of-way overlap and no asphalt plan-view overlap. Browser GPU rendering, frame time, and material reflectance remain unverified without a browser/device rendering pass; asphalt uses a metallic low-roughness material but no reflection probe or planar reflection.
+
+Phase 09 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The scene uses one directional key light and one district accent point light; neon emission is material-driven. The high-quality visual result still needs browser and device review because automated build validation cannot assess bloom balance, fog depth, or reflective appearance. Low quality skips postprocessing; balanced/cinematic profiles use Three.js's bundled composer add-ons.

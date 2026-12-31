@@ -41,6 +41,14 @@ Repeated streetlights, signal poles and lamps, billboard frames and panels, benc
 
 Depth comes from close street furniture and foreground road markings, the midground procedural buildings and authored landmarks, and distant silhouette/fog falloff in the existing city. No separate unmanaged background structure population is added.
 
+## Cinematic night rendering
+
+`cityConfig.ts` defines a low-fill nocturne preset with a single directional key and one district accent point light. Windows, tower accents, signs, billboards, and signals use emissive materials; there are no per-building real-time lights. ACES filmic tone mapping is applied through the renderer and composer `OutputPass`. Distance fog follows the selected quality profile.
+
+`src/config/rendering/cinematicQuality.ts` defines low, balanced, and cinematic profiles. Low quality uses native R3F rendering with no composer/bloom. Balanced and cinematic use a Three.js `EffectComposer` with thresholded `UnrealBloomPass`, subtle vignette shader, and `OutputPass`. Effect render resolution and Canvas pixel ratio increase by preset. The asphalt is metallic and low roughness for a wet look under the available lights; the scene has no reflection probe or planar reflection.
+
+The React Three Fiber wrapper package was not added because its current transitive `postprocessing` peer range excludes the project's Three.js 0.188.0. Three's own bundled `examples/jsm/postprocessing` add-ons stay on the installed Three version and provide the required passes without an override.
+
 ## Procedural skyscrapers
 
 Four silhouette families—slab, setback, stepped, and spire—use three or four vertically stacked massing sections. A projecting podium and narrower shaft or crown create real depth rather than a single scaled box. Belt courses and corner ribs repeat as facade modules. Seeded window grids skip regular mechanical floors and illuminate only a subset of cells. Rooftop equipment and antennas vary by building; landmarks always receive a restrained neon edge or crown accent.
@@ -99,6 +107,7 @@ The canvas is a background layer and has no building event handlers. R3F owns de
 - Matrices and bounding spheres are uploaded once when a batch mounts, then production uses R3F demand rendering. DPR remains capped at 1.5; no shadow maps, bloom pass, animated windows, or per-building lights are allocated.
 - Whole-city batches have broad bounding spheres. They reduce draw calls but limit fine-grained frustum culling. Spatially chunk the batches if the city grows substantially or mobile GPU profiling shows a cost.
 - Street geometry uses one instanced batch per category. The current street plan has 432 instances; its asphalt segments have been split around intersection tiles and checked for plan-view overlap.
+- Balanced quality uses bloom at 0.8 effect pixel ratio and 1.2 Canvas pixel ratio; cinematic uses 1.0 and 1.5. Low quality skips postprocessing and caps Canvas pixel ratio at 1.0. Bloom thresholds and strength remain deliberately modest.
 - `npm run validate:city` enforces fewer than 5,000 background instances and no more than 10 active background batches; it also checks the landmark identity, architecture uniqueness, future bounds, and camera targets. Real frame time, GPU memory, and visual density still need device profiling.
 
 ## Current limits
