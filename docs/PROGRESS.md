@@ -4,6 +4,15 @@ Updated: 2026-12-30
 
 ## Current milestone
 
+### Phase 04 — Configurable city architecture
+
+- [x] Define typed models for districts, buildings, roads, dimensions, world coordinates, camera destinations, lighting presets, and asset references.
+- [x] Establish the five canonical landmark IDs in `buildingRegistry.ts` with positions, names, camera destinations, and disabled future interaction metadata.
+- [x] Generate a deterministic layout from seed `42024`: five landmarks, forty procedural buildings, and four roads.
+- [x] Render district buildings and road corridors as temporary, noninteractive geometry.
+- [x] Document the coordinate system and scene hierarchy in `docs/CITY_ARCHITECTURE.md`.
+- [x] Add `npm run validate:city` for deterministic output, unique IDs, expected counts, and non-overlapping building footprints.
+
 ### Phase 03 — 3D rendering foundation
 
 - [x] Add a full-screen R3F Canvas behind the server-rendered HUD through a client-only dynamic import.
@@ -35,6 +44,8 @@ Updated: 2026-12-30
 - The HUD stays server-rendered. `SceneMount` is the client boundary; it imports the Canvas dynamically with SSR disabled after the WebGL 2 check.
 - The scene stays in `src/three` and uses declarative geometry/materials, so R3F owns disposal. The probe releases its temporary context when possible.
 - The static production scene uses demand rendering and a DPR cap. The development loop runs continuously for Drei Stats.
+- `buildingRegistry.ts` is the single source for landmark IDs and metadata. `generateCityLayout.ts` uses one seeded stream per district and runs once outside React renders.
+- Districts and roads are data in `src/config/city`; `src/three/city` only turns layout data into meshes. Camera and lighting read typed presets.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -46,7 +57,8 @@ Updated: 2026-12-30
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
 - The city interaction model, mobile fallback, and visual references need design decisions before Phase 05.
-- Performance and accessibility targets for the 3D experience need to be set before implementation.
+- Performance and accessibility targets for interactive 3D work need to be set before Phase 05.
+- Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
 - Next's current lint dependency chain has peer ranges capped at ESLint 9. The project uses ESLint 9.39.5 for a valid dependency tree; revisit ESLint 10 after those plugins add support. npm marks ESLint 9 as deprecated.
 - Bundled fonts currently include Latin glyph subsets. Additional language support will need corresponding font subsets.
 - Browser GPU rendering, viewport screenshots, and simulated context loss remain unverified because Computer Use permissions were unavailable in this session. The build and HTTP response cannot prove browser WebGL behavior.
@@ -63,3 +75,5 @@ Updated: 2026-12-30
 Phase 02 checks after a clean `npm ci`: `npm run build`, `npm run typecheck`, and `npm run lint` passed. Local `npm run dev` returned HTTP 200 for `/` before the final font update; the final production build passed with bundled fonts.
 
 Phase 03 validation: `npm run build`, `npm run typecheck`, `npm run lint`, and `git diff --check` passed. `npm run dev` returned HTTP 200 for `/`; `npm start` served the prerendered HUD and 3D loading state. A Node 24 capability probe confirmed server, supported, and unsupported outcomes, including release of the temporary WebGL context. Browser GPU initialization and fallback behavior remain unverified because Computer Use permissions were unavailable.
+
+Phase 04 validation: clean `npm ci`, `npm run validate:city`, `npm run lint`, `npm run build`, and `npm run typecheck` passed. `npm start` returned HTTP 200 for the prerendered route. The city validator confirmed 45 buildings, four roads, seed `42024`, stable same-seed output, changed procedural output for a different seed, unique IDs, and no overlapping building footprints. Browser GPU rendering and mobile framing remain unverified because Computer Use permission was unavailable.

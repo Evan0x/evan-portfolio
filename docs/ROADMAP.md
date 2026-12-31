@@ -6,29 +6,31 @@
 - Establish strict typing, linting, reproducible package installs, and clear module boundaries.
 - Ship a responsive, dark landing page with NEO//CITY and its tagline.
 
-## Phase 02 — Cinematic design system and HUD (current)
+## Phase 02 — Cinematic design system and HUD (complete)
 
 - Define reusable color, typography, spacing, border, glow, motion, and layer tokens.
 - Build the responsive full-screen HUD and reusable UI primitives.
 - Mark unavailable city, navigation, and sound controls clearly.
 
-## Phase 03 — 3D rendering foundation (current)
+## Phase 03 — 3D rendering foundation (complete)
 
 - Add a client-only, full-screen React Three Fiber canvas behind the HUD.
 - Establish camera, lighting, ground, temporary geometry, loading and error handling, WebGL detection, and a non-WebGL fallback.
 - Validate scene lifecycle, disposal, responsive sizing, and development-only performance visibility.
 
-## Phase 04 — Portfolio content and experience design
+## Phase 04 — Configurable city architecture (complete)
+
+- Define typed districts, roads, buildings, coordinates, camera destinations, lighting presets, and asset references.
+- Establish the five-landmark building registry and deterministic seeded generation.
+- Render a noninteractive city layout with temporary geometry and document its coordinate system and scene hierarchy.
+
+## Phase 05 — Portfolio content and building interaction (next)
 
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
-- Set a performance budget and accessibility targets before scene work begins.
-
-## Phase 05 — 3D city prototype
-
-- Add a client-only React Three Fiber canvas and a non-WebGL fallback.
-- Prototype city blocks, lighting, camera movement, and project discovery.
-- Keep scene modules, assets, and rendering controls inside `src/three`.
+- Set a performance budget and accessibility targets before interactive scene work begins.
+- Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
+- Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
 
 ## Phase 06 — Motion and polish
 

@@ -1,0 +1,42 @@
+import type { CityConfig } from "./types";
+
+export const cityConfig = {
+  seed: 42024,
+  ground: { width: 60, depth: 60 },
+  districts: [
+    { id: "core", displayName: "Core", center: { x: 0, y: 0, z: 0 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 8, buildingColor: "#1b3554" },
+    { id: "engineering", displayName: "Engineering", center: { x: -18, y: 0, z: -18 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 8, buildingColor: "#234469" },
+    { id: "research", displayName: "Research", center: { x: 18, y: 0, z: -18 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 8, buildingColor: "#2e315f" },
+    { id: "innovation", displayName: "Innovation", center: { x: -18, y: 0, z: 18 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 8, buildingColor: "#304365" },
+    { id: "network", displayName: "Network", center: { x: 18, y: 0, z: 18 }, bounds: { width: 14, depth: 14 }, proceduralBuildingCount: 8, buildingColor: "#233c62" },
+  ],
+  roads: [
+    { id: "west-corridor", axis: "z", position: { x: -9, y: 0.01, z: 0 }, length: 56, width: 3 },
+    { id: "east-corridor", axis: "z", position: { x: 9, y: 0.01, z: 0 }, length: 56, width: 3 },
+    { id: "north-corridor", axis: "x", position: { x: 0, y: 0.02, z: -9 }, length: 56, width: 3 },
+    { id: "south-corridor", axis: "x", position: { x: 0, y: 0.02, z: 9 }, length: 56, width: 3 },
+  ],
+  camera: {
+    overview: { position: { x: 0, y: 38, z: 54 }, target: { x: 0, y: 0, z: 0 }, fov: 55 },
+    compact: { position: { x: 0, y: 62, z: 82 }, target: { x: 0, y: 0, z: 0 }, fov: 55 },
+  },
+  lightingPresets: {
+    nocturne: {
+      id: "nocturne",
+      background: "#05070d",
+      fog: { color: "#05070d", near: 62, far: 145 },
+      ambient: { color: "#8da9db", intensity: 1.25 },
+      key: { color: "#b8d2ff", intensity: 2.1, position: { x: 18, y: 38, z: 14 } },
+      accent: { color: "#a275f7", intensity: 75, distance: 60, position: { x: -17, y: 19, z: 4 } },
+    },
+    violet: {
+      id: "violet",
+      background: "#080711",
+      fog: { color: "#080711", near: 58, far: 135 },
+      ambient: { color: "#b3a7eb", intensity: 1.1 },
+      key: { color: "#c5bcff", intensity: 1.9, position: { x: -12, y: 35, z: 18 } },
+      accent: { color: "#68e8ed", intensity: 65, distance: 55, position: { x: 18, y: 18, z: -8 } },
+    },
+  },
+  activeLightingPreset: "nocturne",
+} as const satisfies CityConfig;

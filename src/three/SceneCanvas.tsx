@@ -4,12 +4,21 @@ import { Canvas } from "@react-three/fiber";
 import { Html, Stats } from "@react-three/drei";
 import { Suspense } from "react";
 
+import { cityConfig } from "@/config/city/cityConfig";
+
+import { CameraRig } from "./CameraRig";
 import { ContextLifecycle } from "./ContextLifecycle";
 import { Scene } from "./Scene";
 import { SceneFallback } from "./SceneFallback";
 
 const isDevelopment = process.env.NODE_ENV === "development";
-const camera = { position: [0, 2.7, 8] as [number, number, number], fov: 48, near: 0.1, far: 80 };
+const overview = cityConfig.camera.overview;
+const camera = {
+  position: [overview.position.x, overview.position.y, overview.position.z] as [number, number, number],
+  fov: overview.fov,
+  near: 0.1,
+  far: 180,
+};
 
 type SceneCanvasProps = { onContextLost: () => void };
 
@@ -31,6 +40,7 @@ export default function SceneCanvas({ onContextLost }: SceneCanvasProps) {
       fallback={<SceneFallback />}
     >
       <ContextLifecycle onContextLost={onContextLost} />
+      <CameraRig />
       <Suspense fallback={<SceneAssetLoading />}>
         <Scene />
       </Suspense>

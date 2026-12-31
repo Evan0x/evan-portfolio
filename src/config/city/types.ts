@@ -1,0 +1,95 @@
+export interface WorldCoordinates {
+  readonly x: number;
+  readonly y: number;
+  readonly z: number;
+}
+
+export interface BuildingDimensions {
+  readonly width: number;
+  readonly height: number;
+  readonly depth: number;
+}
+
+export type DistrictId = "core" | "engineering" | "research" | "innovation" | "network";
+
+export interface CityDistrict {
+  readonly id: DistrictId;
+  readonly displayName: string;
+  readonly center: WorldCoordinates;
+  readonly bounds: { readonly width: number; readonly depth: number };
+  readonly proceduralBuildingCount: number;
+  readonly buildingColor: string;
+}
+
+export interface Road {
+  readonly id: string;
+  readonly axis: "x" | "z";
+  /** Center of the road surface; y is its top elevation. */
+  readonly position: WorldCoordinates;
+  readonly length: number;
+  readonly width: number;
+}
+
+export interface CameraDestination {
+  readonly position: WorldCoordinates;
+  readonly target: WorldCoordinates;
+  readonly fov: number;
+}
+
+export interface LightingPreset {
+  readonly id: string;
+  readonly background: string;
+  readonly fog: { readonly color: string; readonly near: number; readonly far: number };
+  readonly ambient: { readonly color: string; readonly intensity: number };
+  readonly key: { readonly color: string; readonly intensity: number; readonly position: WorldCoordinates };
+  readonly accent: { readonly color: string; readonly intensity: number; readonly distance: number; readonly position: WorldCoordinates };
+}
+
+export interface AssetReference {
+  readonly kind: "model" | "texture" | "audio";
+  readonly uri: string;
+  readonly label: string;
+}
+
+export interface FutureInteractionMetadata {
+  readonly enabled: boolean;
+  readonly intent: "focus-landmark" | "open-content";
+  readonly contentSlug?: string;
+}
+
+export interface LandmarkDefinition {
+  readonly displayName: string;
+  readonly districtId: DistrictId;
+  /** Ground-level footprint center. */
+  readonly position: WorldCoordinates;
+  readonly dimensions: BuildingDimensions;
+  readonly cameraDestination: CameraDestination;
+  readonly assets: readonly AssetReference[];
+  readonly futureInteraction: FutureInteractionMetadata;
+}
+
+export interface Building {
+  readonly id: string;
+  readonly districtId: DistrictId;
+  readonly kind: "landmark" | "procedural";
+  /** Ground-level footprint center. */
+  readonly position: WorldCoordinates;
+  readonly dimensions: BuildingDimensions;
+}
+
+export interface CityConfig {
+  readonly seed: number;
+  readonly ground: { readonly width: number; readonly depth: number };
+  readonly districts: readonly CityDistrict[];
+  readonly roads: readonly Road[];
+  readonly camera: { readonly overview: CameraDestination; readonly compact: CameraDestination };
+  readonly lightingPresets: Readonly<Record<string, LightingPreset>>;
+  readonly activeLightingPreset: string;
+}
+
+export interface CityLayout {
+  readonly seed: number;
+  readonly districts: readonly CityDistrict[];
+  readonly roads: readonly Road[];
+  readonly buildings: readonly Building[];
+}
