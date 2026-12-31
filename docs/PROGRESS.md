@@ -4,6 +4,15 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 08 — Urban environment and street network
+
+- [x] Split the configured road corridors into asphalt segments and dedicated intersection tiles with no plan-view overlap.
+- [x] Add sidewalks, curbs, lane dashes, crosswalks, and a reserved pedestrian right-of-way to building placement.
+- [x] Add instanced streetlights, traffic signals, neon billboards, bench modules, and four elevated pedestrian walkways.
+- [x] Keep rooftop HVAC, antennas, and beacon details in the existing skyline batches.
+- [x] Use low-roughness metallic asphalt for a reflective-looking surface without adding a reflection render pass.
+- [x] Validate deterministic street plans, intersection count, finite transforms, instance presence, and non-overlapping asphalt.
+
 ### Phase 07 — Production-oriented 3D asset pipeline
 
 - [x] Add Drei `useGLTF` model loading for local GLB and glTF assets with Suspense and a procedural load/error fallback.
@@ -77,6 +86,8 @@ Updated: 2026-12-31
 - Registry keys still define landmark IDs. Authored landmark forms are isolated from procedural skyline batches and have larger explicit footprint and interaction bounds.
 - `LandmarkGeometry` maps registry IDs to reusable procedural assemblies or the reusable normalized local GLTF loader. Future camera destinations and disabled interaction bounds stay in registry metadata.
 - `src/config/assets/assetManifest.ts` is the provenance ledger; empty local placeholders do not imply third-party sourcing or licensing.
+- `generateStreetPlan.ts` derives urban infrastructure from `Road` config. Road placement reserves asphalt plus both sidewalks to keep buildings outside the street right-of-way.
+- Intersection asphalt uses unique tiles, while road and sidewalk segments stop at junction bounds to avoid visible coplanar overlap. Repeated street pieces are instanced in category batches.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -117,3 +128,5 @@ Phase 05 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint
 Phase 06 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The layout has 45 total buildings: five landmarks and forty background buildings. The generator reports 429 background window instances across ten background batches. Authored landmark facade grids add a further 390 window instances across ten per-facade batches. Browser GPU rendering and mobile framing remain unverified because browser control is unavailable; device frame time and GPU memory have not been measured.
 
 Phase 07 asset-pipeline validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The model loader is typechecked and production-built, but no real GLB/glTF files are present to exercise decoder, normalization, material, or rendering behavior in-browser. No third-party files were downloaded and no model references were enabled; procedural landmark forms remain active. Draco, Meshopt, and KTX2/Basis support is not configured.
+
+Phase 08 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The deterministic plan contains 45 buildings, four intersections, 432 street instances across 17 categories, and 980 background skyline instances across nine categories. Validation confirms no building/road-sidewalk right-of-way overlap and no asphalt plan-view overlap. Browser GPU rendering, frame time, and material reflectance remain unverified without a browser/device rendering pass; asphalt uses a metallic low-roughness material but no reflection probe or planar reflection.

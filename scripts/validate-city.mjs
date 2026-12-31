@@ -14,6 +14,7 @@ try {
   const program = ts.createProgram([
     join(sourceRoot, "generateCityLayout.ts"),
     join(sourceRoot, "generateSkyline.ts"),
+    join(sourceRoot, "generateStreetPlan.ts"),
   ], {
     module: ts.ModuleKind.CommonJS,
     moduleResolution: ts.ModuleResolutionKind.Node10,
@@ -38,6 +39,7 @@ try {
 
   const { cityLayout, generateCityLayout } = require(join(outputRoot, "generateCityLayout.js"));
   const { skylinePlan, generateSkylinePlan } = require(join(outputRoot, "generateSkyline.js"));
+  const { streetPlan, generateStreetPlan } = require(join(outputRoot, "generateStreetPlan.js"));
   const { cityConfig } = require(join(outputRoot, "cityConfig.js"));
   const { buildingRegistry, landmarkIds } = require(join(outputRoot, "buildingRegistry.js"));
 
@@ -53,6 +55,27 @@ try {
     differentSeed.buildings.filter((building) => building.kind === "procedural"),
     "changing the seed must change procedural buildings",
   );
+  assert.deepEqual(generateStreetPlan(cityLayout.roads), streetPlan, "street infrastructure must be deterministic");
+  assert.equal(streetPlan.intersections.length, 4, "two north-south and two east-west roads should form four intersections");
+  assert.ok(streetPlan.batches.asphalt.length >= 12, "roads should split into non-overlapping segments around intersections");
+  assert.ok(streetPlan.batches.sidewalk.length >= 16, "each road should have sidewalk sections on both sides");
+  assert.ok(streetPlan.batches["streetlight-pole"].length >= 24, "streetlight poles should be instanced along the corridors");
+  assert.equal(streetPlan.batches["signal-red"].length, 16, "each intersection corner should have a traffic signal");
+  for (let first = 0; first < streetPlan.batches.asphalt.length; first += 1) {
+    for (let second = first + 1; second < streetPlan.batches.asphalt.length; second += 1) {
+      const a = streetPlan.batches.asphalt[first];
+      const b = streetPlan.batches.asphalt[second];
+      const overlapX = Math.abs(a.position.x - b.position.x) < (a.scale.x + b.scale.x) / 2 - 0.001;
+      const overlapZ = Math.abs(a.position.z - b.position.z) < (a.scale.z + b.scale.z) / 2 - 0.001;
+      assert.equal(overlapX && overlapZ, false, "asphalt segments must not overlap visibly");
+    }
+  }
+  for (const [name, instances] of Object.entries(streetPlan.batches)) {
+    for (const instance of instances) {
+      assert.ok(Object.values(instance.position).every(Number.isFinite), `invalid ${name} position`);
+      assert.ok(Object.values(instance.scale).every((value) => Number.isFinite(value) && value > 0), `invalid ${name} scale`);
+    }
+  }
 
   for (let first = 0; first < cityLayout.buildings.length; first += 1) {
     for (let second = first + 1; second < cityLayout.buildings.length; second += 1) {
@@ -61,6 +84,16 @@ try {
       const overlapX = Math.abs(a.position.x - b.position.x) < (a.dimensions.width + b.dimensions.width) / 2;
       const overlapZ = Math.abs(a.position.z - b.position.z) < (a.dimensions.depth + b.dimensions.depth) / 2;
       assert.equal(overlapX && overlapZ, false, `${a.id} overlaps ${b.id}`);
+    }
+  }
+  for (const road of cityLayout.roads) {
+    const reservedWidth = road.width + road.sidewalkWidth * 2;
+    for (const building of cityLayout.buildings) {
+      const roadWidth = road.axis === "x" ? road.length : reservedWidth;
+      const roadDepth = road.axis === "z" ? road.length : reservedWidth;
+      const overlapX = Math.abs(building.position.x - road.position.x) < (building.dimensions.width + roadWidth) / 2 + 0.25;
+      const overlapZ = Math.abs(building.position.z - road.position.z) < (building.dimensions.depth + roadDepth) / 2 + 0.25;
+      assert.equal(overlapX && overlapZ, false, `${building.id} overlaps the road/sidewalk right-of-way ${road.id}`);
     }
   }
 
@@ -123,7 +156,8 @@ try {
     }
     return total + lit;
   }, 0);
-  process.stdout.write(`City valid: ${cityLayout.buildings.length} buildings, ${windows} background and ${landmarkWindows} landmark windows, ${instanceCount} background instances in ${activeBatches.length} batches, seed ${cityLayout.seed}.\n`);
+  const streetInstanceCount = Object.values(streetPlan.batches).reduce((total, instances) => total + instances.length, 0);
+  process.stdout.write(`City valid: ${cityLayout.buildings.length} buildings, ${windows} background and ${landmarkWindows} landmark windows, ${instanceCount} skyline instances in ${activeBatches.length} batches, ${streetInstanceCount} street instances at ${streetPlan.intersections.length} intersections, seed ${cityLayout.seed}.\n`);
 } finally {
   rmSync(outputRoot, { recursive: true, force: true });
 }

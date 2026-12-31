@@ -7,7 +7,6 @@ import { Color, Object3D, type InstancedMesh } from "three";
 import type { SkylineInstance, SkylineLayer } from "@/config/city/types";
 
 const layerColors: Record<SkylineLayer, string> = {
-  road: "#101a29",
   shell: "#ffffff",
   facade: "#0d2034",
   roof: "#26374b",

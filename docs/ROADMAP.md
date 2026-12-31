@@ -36,22 +36,29 @@
 - Preserve registry IDs, future interaction bounds, and camera destinations.
 - Keep authored geometry replaceable with GLB assets and leave click behavior disabled.
 
-## Phase 07 — Portfolio content and building interaction (current)
+## Phase 07 — Production-oriented 3D asset pipeline (complete)
 
 - Add a provenance-tracked local GLB/glTF asset pipeline with normalization, preloading, and procedural fallback.
+
+## Phase 08 — Urban environment and street network (complete)
+
+- Connect the configured roads with sidewalks, intersections, lane markings, and crosswalks.
+- Add elevated pedestrian pathways, repeated streetlights, traffic signals, billboards, and street furniture with instancing.
+- Build visual depth from foreground street elements through the existing district skyline and landmarks.
+- Reserve road and sidewalk right-of-way during deterministic building placement.
+
+## Phase 09 — Portfolio content, interaction, and motion (current)
+
 - Gather real biography, project details, links, and visual references.
 - Define site navigation, scene narrative, interaction model, and mobile behavior.
 - Set a performance budget and accessibility targets before interactive scene work begins.
 - Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
-
-## Phase 08 — Motion and polish
-
 - Connect GSAP transitions to UI and camera behavior.
 - Honor reduced-motion preferences and add keyboard and touch controls.
 - Profile load time, frame rate, memory, and mobile GPU behavior.
 
-## Phase 09 — Release readiness
+## Phase 10 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

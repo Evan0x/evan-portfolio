@@ -4,9 +4,10 @@ import type { SkylineLayer } from "@/config/city/types";
 import { GroundPlane } from "../GroundPlane";
 import { LandmarkDistrict } from "../landmarks/LandmarkDistrict";
 import { InstancedLayer } from "./InstancedLayer";
+import { StreetEnvironment } from "./StreetEnvironment";
 
 const layers: readonly SkylineLayer[] = [
-  "road", "shell", "facade", "roof", "antenna",
+  "shell", "facade", "roof", "antenna",
   "window-cyan", "window-violet", "window-amber", "accent-cyan", "accent-violet",
 ];
 
@@ -17,6 +18,7 @@ export function CityGeometry() {
       {layers.map((layer) => (
         <InstancedLayer key={layer} layer={layer} instances={skylinePlan.batches[layer]} />
       ))}
+      <StreetEnvironment />
       <LandmarkDistrict />
     </group>
   );

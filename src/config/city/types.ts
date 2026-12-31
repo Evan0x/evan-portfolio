@@ -31,6 +31,8 @@ export interface Road {
   readonly position: WorldCoordinates;
   readonly length: number;
   readonly width: number;
+  /** Paved pedestrian width on each road side. Also reserved during building placement. */
+  readonly sidewalkWidth: number;
 }
 
 export interface CameraDestination {
@@ -113,7 +115,6 @@ export interface CityLayout {
 }
 
 export type SkylineLayer =
-  | "road"
   | "shell"
   | "facade"
   | "roof"
@@ -139,4 +140,16 @@ export interface SkylineProfile {
 export interface SkylinePlan {
   readonly profiles: readonly SkylineProfile[];
   readonly batches: Readonly<Record<SkylineLayer, readonly SkylineInstance[]>>;
+}
+
+export type StreetLayer =
+  | "asphalt" | "sidewalk" | "curb" | "lane-marking" | "crosswalk"
+  | "streetlight-pole" | "streetlight-head"
+  | "signal-pole" | "signal-red" | "signal-amber" | "signal-green"
+  | "billboard-frame" | "billboard-panel" | "street-prop"
+  | "walkway-deck" | "walkway-rail" | "walkway-support";
+
+export interface StreetPlan {
+  readonly intersections: readonly WorldCoordinates[];
+  readonly batches: Readonly<Record<StreetLayer, readonly SkylineInstance[]>>;
 }

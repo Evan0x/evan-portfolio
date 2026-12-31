@@ -11,10 +11,10 @@ export const cityConfig = {
     { id: "network", displayName: "Network", center: { x: 20, y: 0, z: 20 }, bounds: { width: 18, depth: 18 }, proceduralBuildingCount: 10, buildingColor: "#233c62" },
   ],
   roads: [
-    { id: "west-corridor", axis: "z", position: { x: -9, y: 0.01, z: 0 }, length: 56, width: 3 },
-    { id: "east-corridor", axis: "z", position: { x: 9, y: 0.01, z: 0 }, length: 56, width: 3 },
-    { id: "north-corridor", axis: "x", position: { x: 0, y: 0.02, z: -9 }, length: 56, width: 3 },
-    { id: "south-corridor", axis: "x", position: { x: 0, y: 0.02, z: 9 }, length: 56, width: 3 },
+    { id: "west-corridor", axis: "z", position: { x: -9, y: 0.01, z: 0 }, length: 56, width: 3, sidewalkWidth: 1.1 },
+    { id: "east-corridor", axis: "z", position: { x: 9, y: 0.01, z: 0 }, length: 56, width: 3, sidewalkWidth: 1.1 },
+    { id: "north-corridor", axis: "x", position: { x: 0, y: 0.02, z: -9 }, length: 56, width: 3, sidewalkWidth: 1.1 },
+    { id: "south-corridor", axis: "x", position: { x: 0, y: 0.02, z: 9 }, length: 56, width: 3, sidewalkWidth: 1.1 },
   ],
   camera: {
     overview: { position: { x: 0, y: 38, z: 54 }, target: { x: 0, y: 0, z: 0 }, fov: 55 },

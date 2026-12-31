@@ -8,7 +8,7 @@ The city uses Three.js world coordinates with **+Y up**. The origin `(0, 0, 0)` 
 | --- | --- | --- |
 | Building | Center of its ground-level footprint; its mesh center is lifted by half its height | Width on X, height on Y, depth on Z |
 | District | Center of a rectangular X/Z placement area | Width on X, depth on Z |
-| Road | Center of its top surface; `axis` sets its long direction | `length` on its axis, `width` across it |
+| Road | Center of its top surface; `axis` sets its long direction | `length` on its axis, `width` across asphalt, `sidewalkWidth` at each side |
 | Camera destination | Absolute camera position and look-at target | Field of view in degrees |
 
 The ground plane sits at `Y = -0.06`. Road surfaces sit at `Y = 0.01` or `0.02` so crossings do not flicker. Buildings start at `Y = 0`. The current plan spans a 60 × 60 ground plane.
@@ -25,13 +25,21 @@ The ground plane sits at `Y = -0.06`. Road surfaces sit at `Y = 0.01` or `0.02` 
 | `innovation-hub` | innovation | (-18, 18) |
 | `network-tower` | network | (18, 18) |
 
-`src/config/city/types.ts` defines the contracts for districts, buildings, roads, dimensions, coordinates, camera destinations, lighting presets, asset references, and the generated layout. `cityConfig.ts` holds the seed, district bounds and colors, road corridors, overview cameras, and selectable lighting presets. All asset arrays are empty until real files are supplied.
+`src/config/city/types.ts` defines the contracts for districts, buildings, roads, dimensions, coordinates, camera destinations, lighting presets, asset references, and the generated layout. `cityConfig.ts` holds the seed, district bounds and colors, road corridors, overview cameras, and selectable lighting presets. Each road defines a 3-unit asphalt width and 1.1-unit sidewalks at both sides. Building placement reserves that whole right-of-way plus clearance, so street furniture and paving do not consume building footprints. All asset arrays are empty until real files are supplied.
 
 ## Deterministic layout
 
 `generateCityLayout.ts` places registry landmarks first. It derives a separate pseudorandom stream for each district from the city seed and district ID, then places procedural buildings inside that district. Candidate footprints are rejected if they overlap buildings or roads. Placement attempts are bounded; an impossible configuration throws an explicit error instead of silently dropping buildings.
 
-The layout generator runs once at module load, outside React rendering. The current seed `42024` yields five landmarks, forty procedural background buildings, and four roads. The central district is reserved for Central HQ, while the four surrounding districts hold ten generated buildings each. Changing the seed changes procedural placement; registry landmarks stay fixed. `generateSkyline.ts` uses a separate stream keyed by each background building ID, so adding another building does not reshuffle existing facades. Run `npm run validate:city` to check determinism, IDs, expected counts, footprint overlap, silhouettes, instance budgets, and facade stability.
+The layout generator runs once at module load, outside React rendering. The current seed `42024` yields five landmarks, forty procedural background buildings, and four roads. The central district is reserved for Central HQ, while the four surrounding districts hold ten generated buildings each. Changing the seed changes procedural placement; registry landmarks stay fixed. `generateSkyline.ts` uses a separate stream keyed by each background building ID, so adding another building does not reshuffle existing facades. `generateStreetPlan.ts` derives intersection tiles, road segments, walkways, and repeated details directly from configured roads. Run `npm run validate:city` to check determinism, IDs, expected counts, footprint and right-of-way overlap, asphalt overlap, silhouettes, instance budgets, and facade stability.
+
+## Urban infrastructure
+
+`src/config/city/generateStreetPlan.ts` turns the four configured corridors into an asphalt network split at four intersections. Intersection asphalt is one tile per crossing; corridor segments stop at tile edges to prevent coplanar road overlaps. Sidewalk and curb strips stop at perpendicular crossings. Dashed center markings are omitted through junctions, and crosswalk stripes sit slightly above the asphalt. The street plan is pure, deterministic data.
+
+Repeated streetlights, signal poles and lamps, billboard frames and panels, bench modules, and skywalk rails/supports are grouped into 17 shared instanced layers. Four elevated pedestrian spans cross the configured roads at the midpoints between junctions to connect the central block to outer districts. Road asphalt uses a low-roughness metallic material for a wet reflective look; there is no environment map or planar reflection pass, so this is a material highlight rather than true mirror reflection. Existing skyline roof, antenna, and beacon batches provide rooftop equipment without another per-building React tree.
+
+Depth comes from close street furniture and foreground road markings, the midground procedural buildings and authored landmarks, and distant silhouette/fog falloff in the existing city. No separate unmanaged background structure population is added.
 
 ## Procedural skyscrapers
 
@@ -65,10 +73,12 @@ HUDShell (server-rendered DOM)
         │   ├── LightingRig (active preset, background, fog, lights)
         │   └── CityGeometry
         │       ├── GroundPlane
-        │       └── InstancedLayer × 10
-        │           ├── roads, shells, facade details, roof equipment, antennas
-        │           ├── three window colors
-        │           └── two restrained neon accent colors
+        │       ├── InstancedLayer × 9
+        │       │   ├── shells, facade details, roof equipment, antennas
+        │       │   ├── three window colors
+        │       │   └── two restrained neon accent colors
+        │       ├── StreetEnvironment
+        │       │   └── 17 instanced urban infrastructure layers
         │       └── LandmarkDistrict
         │           └── LandmarkGeometry × 5
         │               ├── CentralHQ
@@ -83,11 +93,12 @@ The canvas is a background layer and has no building event handlers. R3F owns de
 
 ## Performance considerations
 
-- The current plan has **45 buildings**: five authored landmarks and forty background buildings. Background geometry has 429 lit window instances and 1,015 total instances in 10 instanced batches. Landmark window grids add 390 lit windows in 10 more instanced meshes. The ground plane is one additional mesh. These are geometry counts, not measured browser draw calls.
+- The current plan has **45 buildings**: five authored landmarks and forty background buildings. Background geometry currently has 413 lit window instances and 980 total skyline instances in 9 instanced batches. Landmark window grids add 390 lit windows in 10 more instanced meshes. The street plan adds 432 instances in 17 instanced layers. The ground plane is one additional mesh. These are geometry counts, not measured browser draw calls.
 - Each batch shares one unit geometry and one material; per-instance matrices encode position and scale. Shell colors use instance colors. No React tree node or draw call is created for each window.
 - Each landmark window facade uses a small `InstancedMesh`. Other landmark parts use reusable building modules and remain a small set of authored mesh draws; the current landmark forms add more draws than a GLB or combined static mesh would.
 - Matrices and bounding spheres are uploaded once when a batch mounts, then production uses R3F demand rendering. DPR remains capped at 1.5; no shadow maps, bloom pass, animated windows, or per-building lights are allocated.
 - Whole-city batches have broad bounding spheres. They reduce draw calls but limit fine-grained frustum culling. Spatially chunk the batches if the city grows substantially or mobile GPU profiling shows a cost.
+- Street geometry uses one instanced batch per category. The current street plan has 432 instances; its asphalt segments have been split around intersection tiles and checked for plan-view overlap.
 - `npm run validate:city` enforces fewer than 5,000 background instances and no more than 10 active background batches; it also checks the landmark identity, architecture uniqueness, future bounds, and camera targets. Real frame time, GPU memory, and visual density still need device profiling.
 
 ## Current limits

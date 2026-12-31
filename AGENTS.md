@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a production-oriented local 3D asset pipeline over the procedural skyline. Keep interactions disabled until a later task requests them.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone connects city districts with optimized, configured urban infrastructure. Keep interactions disabled until a later task requests them.
 
 ## Boundaries
 
@@ -13,6 +13,7 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 - Keep 3D objects declarative where possible so React Three Fiber can dispose their resources on unmount. Keep the DOM HUD outside the Canvas tree.
 - Keep landmark identity, position, display name, and future metadata in `src/config/city/buildingRegistry.ts`. Generate procedural buildings from the seed outside React rendering.
 - Keep facade and window variation deterministic. Batch repeated geometry with instancing; do not create a React component per window.
+- Derive streets and intersections from the configured road corridors. Reserve sidewalk right-of-way during building placement, split coplanar asphalt at crossings, and batch repeated street fixtures.
 - Keep each landmark's stable ID and future bounds/camera metadata in `buildingRegistry.ts`. Compose visual forms from reusable parts, and route optional GLB replacement through `LandmarkGeometry`.
 - Record every shipped or proposed asset's local path, source, license, attribution, and optimization status in `src/config/assets/assetManifest.ts`. Do not add externally hosted assets without explicit provenance.
 - Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.

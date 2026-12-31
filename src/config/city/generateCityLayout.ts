@@ -26,10 +26,11 @@ function footprintOf(building: Building): Footprint {
 }
 
 function footprintOfRoad(road: Road): Footprint {
+  const rightOfWay = road.width + road.sidewalkWidth * 2;
   return {
     position: road.position,
-    width: road.axis === "x" ? road.length : road.width,
-    depth: road.axis === "z" ? road.length : road.width,
+    width: road.axis === "x" ? road.length : rightOfWay,
+    depth: road.axis === "z" ? road.length : rightOfWay,
   };
 }
 

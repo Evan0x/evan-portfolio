@@ -158,7 +158,7 @@ function addBuilding(
 
 export function generateSkylinePlan(layout: CityLayout = cityLayout, seed: number = cityConfig.seed): SkylinePlan {
   const batches: MutableBatches = {
-    road: [], shell: [], facade: [], roof: [], antenna: [],
+    shell: [], facade: [], roof: [], antenna: [],
     "window-cyan": [], "window-violet": [], "window-amber": [],
     "accent-cyan": [], "accent-violet": [],
   };
@@ -168,17 +168,6 @@ export function generateSkylinePlan(layout: CityLayout = cityLayout, seed: numbe
   for (const building of layout.buildings) {
     if (building.kind === "landmark") continue;
     addBuilding(batches, profiles, building, districtColors.get(building.districtId) ?? "#213b58", seed);
-  }
-
-  for (const road of layout.roads) {
-    batches.road.push(box(
-      road.position.x,
-      road.position.y - 0.02,
-      road.position.z,
-      road.axis === "x" ? road.length : road.width,
-      0.04,
-      road.axis === "z" ? road.length : road.width,
-    ));
   }
 
   return { profiles, batches };
