@@ -4,6 +4,7 @@ import { AssetFallback } from "@/three/assets/AssetFallback";
 import { ModelAsset } from "@/three/assets/ModelAsset";
 
 import { AIResearchLab, CentralHQ, EngineeringTower, InnovationHub, NetworkTower } from "./Landmarks";
+import { LandmarkHighlight, LandmarkInteractionTarget } from "./LandmarkInteraction";
 
 const proceduralLandmarks: Record<LandmarkId, () => React.JSX.Element> = {
   "central-hq": CentralHQ,
@@ -22,15 +23,17 @@ export function LandmarkGeometry({ id }: { id: LandmarkId }) {
     : undefined;
 
   return (
-    <group name={`landmark-${id}`}>
+    <group name={`landmark-${id}`} position={position}>
       {modelAsset?.kind === "model"
         ? <ModelAsset
             asset={modelAsset}
-            position={position}
+            position={[0, 0, 0]}
             dimensions={definition.dimensions}
-            fallback={<group position={position}><AssetFallback dimensions={definition.dimensions} /></group>}
+            fallback={<AssetFallback dimensions={definition.dimensions} />}
           />
-        : <group position={position}><Model /></group>}
+        : <Model />}
+      <LandmarkHighlight id={id} />
+      <LandmarkInteractionTarget id={id} />
     </group>
   );
 }

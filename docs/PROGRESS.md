@@ -4,6 +4,17 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 11 — Landmark building interaction
+
+- [x] Add shared hovered and selected landmark IDs to the city interaction store.
+- [x] Raycast only simplified future-interaction bounds for stable registry landmark IDs.
+- [x] Show a registered building name and cyan emissive wireframe highlight on hover/selection.
+- [x] Change the canvas cursor over landmarks and restore it on pointer exit.
+- [x] Select landmarks on mouse/touch click and invoke the cinematic camera focus API.
+- [x] Stop pointer propagation and reject clicks with more than 8 px pointer travel.
+- [x] Ignore repeated clicks on the landmark already focused or transitioning into focus.
+- [x] Keep decorative buildings and facade geometry without handlers; leave portfolio panels unimplemented.
+
 ### Phase 10 — Cinematic camera controller
 
 - [x] Add a reusable `cameraNavigation` API for landmark focus, overview return, and safe cancellation.
@@ -112,6 +123,7 @@ Updated: 2026-12-31
 - The default is balanced quality. Zustand `cinematicQuality` and `setCinematicQuality` provide a shared runtime setting for low, balanced, or cinematic profiles.
 - `cameraNavigation` uses a Zustand request/state store. `CameraRig` is the only scripted camera writer; OrbitControls is overview-only and disabled for scripted moves.
 - `cameraPath.ts` verifies camera endpoints against padded building volumes and creates lift/cruise/descend waypoints above all roofs and rooftop clearance. Interruptions start a new route from the current safe camera position.
+- `useCityInteractionStore` owns hovered/selected IDs. Only one simplified invisible bounds mesh per landmark receives pointer/touch events; hover feedback uses a shared emissive wireframe overlay and Drei `Html` name tag.
 - Shared interaction state uses Zustand; portfolio facts live in typed data modules.
 - Dependencies use exact versions in `package.json` and an npm lockfile.
 - CSS custom properties in `src/styles/tokens.css` are the design source of truth; Tailwind remains available for utility composition.
@@ -122,8 +134,8 @@ Updated: 2026-12-31
 ## Unresolved decisions
 
 - Real project descriptions, biography, contact links, and visual assets need to be supplied or confirmed.
-- The city interaction model, mobile fallback, and visual references need design decisions before Phase 10 interaction work.
-- Frame-time and accessibility targets for interactive 3D work need to be set before Phase 10 interaction work.
+- Portfolio panel behavior, mobile framing, and accessible DOM equivalents still need design decisions before Phase 12.
+- Frame-time and accessibility targets for full portfolio interactions still need to be set before Phase 12.
 - Whole-city instanced batches trade fine-grained frustum culling for low draw-call count. Device profiling will determine whether spatial chunks are needed.
 - Landmark details add a small number of authored mesh draws; ten facade window grids use instancing. GLBs should use the landmark origin at ground center and match configured world-unit dimensions.
 - Axis-aligned box footprints are the current collision model. Rotated structures and curved roads will require a new placement strategy.
@@ -160,3 +172,5 @@ Phase 08 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint
 Phase 09 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The scene uses one directional key light and one district accent point light; neon emission is material-driven. The high-quality visual result still needs browser and device review because automated build validation cannot assess bloom balance, fog depth, or reflective appearance. Low quality skips postprocessing; balanced/cinematic profiles use Three.js's bundled composer add-ons.
 
 Phase 10 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Static city validation checks all landmark and responsive overview destinations against padded building bounds, samples the permitted overview orbit, and constructs safe routes in both directions for all landmarks. Browser animation feel and reduced-motion behavior still require manual review.
+
+Phase 11 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Interaction is limited to the five registry-backed landmark hitboxes; repeated same-target focus requests are ignored and R3F click travel over 8 px is discarded. Browser mouse/touch gestures, cursor styling, and raycast occlusion still need manual visual/input review.

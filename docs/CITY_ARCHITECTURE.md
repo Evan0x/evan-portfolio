@@ -89,15 +89,13 @@ HUDShell (server-rendered DOM)
         │       │   └── 17 instanced urban infrastructure layers
         │       └── LandmarkDistrict
         │           └── LandmarkGeometry × 5
-        │               ├── CentralHQ
-        │               ├── EngineeringTower
-        │               ├── AIResearchLab
-        │               ├── InnovationHub
-        │               └── NetworkTower
+        │               ├── simplified LandmarkInteractionTarget
+        │               ├── conditional LandmarkHighlight
+        │               └── authored form or GLB replacement
         └── Drei Stats (development only)
 ```
 
-The canvas is a background layer and has no building event handlers. R3F owns declarative mesh resources; the city layout and skyline plan are pure data. The existing loading, error, WebGL, and context-loss fallbacks remain outside the scene data model.
+The canvas is a background layer. Only simplified landmark bounds have event handlers; generic buildings and decorative meshes remain noninteractive. R3F owns declarative mesh resources; the city layout and skyline plan are pure data. The existing loading, error, WebGL, and context-loss fallbacks remain outside the scene data model.
 
 ## Camera navigation
 
@@ -106,6 +104,12 @@ The canvas is a background layer and has no building event handlers. R3F owns de
 `CameraRig` is the only scripted camera writer. A route lifts to a plane above the tallest building plus rooftop clearance, cruises horizontally, then descends to the checked destination. `cameraPath.ts` rejects endpoints inside padded building volumes. The overview OrbitControls is pan-disabled, distance- and polar-limited to remain outside the generated skyline, and disabled for all scripted transitions. New requests kill the old timeline before animating from the current camera pose. Reduced-motion users get a collision-checked direct placement without an animated route.
 
 Development builds show temporary landmark focus buttons and an overview reset. They are omitted from production bundles' rendered interface.
+
+## Landmark interaction
+
+`src/state/useCityInteractionStore.ts` holds `hoveredLandmarkId` and `selectedLandmarkId`. `LandmarkGeometry` adds one invisible, simplified box based on each registry item's future interaction bounds; it is the only city object with pointer handlers. Hover changes the canvas cursor, displays the registered name in a Drei HTML tag, and mounts a cyan emissive wireframe highlight. Click selects the stable landmark ID and calls `cameraNavigation.focusBuilding`.
+
+R3F pointer events stop propagation at the landmark hitbox. Clicks whose pointer travel exceeds 8 pixels are ignored so an OrbitControls drag does not select a building. Pointer events support touch taps as well as mouse input. Repeated clicks for the landmark already transitioning into or in focus are ignored; a click on another landmark issues a new camera request, which cancels the prior GSAP route. Portfolio panels and project content remain out of scope.
 
 ## Performance considerations
 
@@ -116,6 +120,7 @@ Development builds show temporary landmark focus buttons and an overview reset. 
 - Whole-city batches have broad bounding spheres. They reduce draw calls but limit fine-grained frustum culling. Spatially chunk the batches if the city grows substantially or mobile GPU profiling shows a cost.
 - Street geometry uses one instanced batch per category. The current street plan has 432 instances; its asphalt segments have been split around intersection tiles and checked for plan-view overlap.
 - Camera validation checks every landmark and overview destination, routes both directions, and samples the constrained overview orbit against padded building volumes. Transit altitude clears the maximum building top plus additional roof clearance.
+- Landmark raycasting uses five simplified boxes rather than the authored facade meshes and instanced windows. Only hovered/selected landmarks mount a wireframe highlight and HTML label.
 - Balanced quality uses bloom at 0.8 effect pixel ratio and 1.2 Canvas pixel ratio; cinematic uses 1.0 and 1.5. Low quality skips postprocessing and caps Canvas pixel ratio at 1.0. Bloom thresholds and strength remain deliberately modest.
 - `npm run validate:city` enforces fewer than 5,000 background instances and no more than 10 active background batches; it also checks the landmark identity, architecture uniqueness, future bounds, and camera targets. Real frame time, GPU memory, and visual density still need device profiling.
 

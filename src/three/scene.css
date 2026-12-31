@@ -60,6 +60,22 @@
   text-transform: uppercase;
 }
 
+.landmark-hover-label {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(104, 232, 237, 0.5);
+  border-radius: 0.2rem;
+  background: rgba(5, 9, 17, 0.9);
+  box-shadow: 0 0 18px rgba(75, 206, 255, 0.2);
+  color: #c8faff;
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .camera-test-controls {
   position: absolute;
   z-index: var(--z-overlay);

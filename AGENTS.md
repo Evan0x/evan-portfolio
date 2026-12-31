@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone is a cinematic, collision-aware camera controller with limited overview orbit. Keep building click interactions disabled until a later task requests them.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds landmark hover and selection over the cinematic camera controller. Keep portfolio panels and content interactions out until they are requested.
 
 ## Boundaries
 
@@ -15,6 +15,7 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 - Keep facade and window variation deterministic. Batch repeated geometry with instancing; do not create a React component per window.
 - Derive streets and intersections from the configured road corridors. Reserve sidewalk right-of-way during building placement, split coplanar asphalt at crossings, and batch repeated street fixtures.
 - Route camera motion above building bounds, disable OrbitControls during scripted transitions, and cancel the previous GSAP timeline before starting another route.
+- Attach pointer handlers only to simplified registry landmark bounds. Keep hovered and selected landmark IDs in shared state; ignore clicks that exceed the camera drag threshold.
 - Keep each landmark's stable ID and future bounds/camera metadata in `buildingRegistry.ts`. Compose visual forms from reusable parts, and route optional GLB replacement through `LandmarkGeometry`.
 - Record every shipped or proposed asset's local path, source, license, attribution, and optimization status in `src/config/assets/assetManifest.ts`. Do not add externally hosted assets without explicit provenance.
 - Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.

@@ -4,7 +4,6 @@ import { siteConfig } from "@/config/site";
 
 import { GlassPanel } from "./GlassPanel";
 import { HUDLabel } from "./HUDLabel";
-import { NeonButton } from "./NeonButton";
 import { SectionHeading } from "./SectionHeading";
 import { StatusIndicator } from "./StatusIndicator";
 
@@ -15,8 +14,8 @@ export function HUDShell({ background }: { background?: ReactNode }) {
       <div className="hud-frame">
         <header className="hud-topbar">
           <div className="hud-brand" aria-label="NEO CITY">NEO<span>{"//"}</span>CITY</div>
-          <HUDLabel>Portfolio interface / Phase 06</HUDLabel>
-          <StatusIndicator status="standby" label="System standby" />
+          <HUDLabel>Portfolio interface / Phase 11</HUDLabel>
+          <StatusIndicator status="online" label="City preview active" />
         </header>
 
         <div className="hud-main">
@@ -24,30 +23,27 @@ export function HUDShell({ background }: { background?: ReactNode }) {
             <HUDLabel>Constructing a digital world</HUDLabel>
             <h1 id="site-title" className="hud-title">NEO<span className="slash">{"//"}</span>CITY</h1>
             <p className="hud-tagline">{siteConfig.tagline}</p>
-            <p className="hud-support">A portfolio interface taking shape. The city experience is still in development.</p>
-            <div className="hud-actions">
-              <NeonButton disabled title="The city experience is not available yet">Enter city / soon</NeonButton>
-            </div>
+            <p className="hud-support">Hover a landmark to identify it. Select one to move the camera into focus.</p>
           </section>
 
           <GlassPanel id="system-status" className="system-panel" role="region" aria-labelledby="system-heading">
             <div className="system-panel__header">
               <HUDLabel>System overview</HUDLabel>
-              <span className="system-panel__code">NC / 06</span>
+              <span className="system-panel__code">NC / 11</span>
             </div>
             <SectionHeading
               id="system-heading"
               eyebrow="Current phase"
-              title="Interface active. World pending."
-              description="The visual system is ready for the next stage of the experience."
+              title="Landmark navigation ready."
+              description="Select a landmark to focus the city. Portfolio content panels will follow in a later phase."
             />
             <div className="system-row">
               <span className="system-row__name">World status</span>
-              <StatusIndicator status="standby" label="In development" />
+              <StatusIndicator status="online" label="Navigation active" />
             </div>
             <div className="system-row">
               <span className="system-row__name">Navigation</span>
-              <span className="system-row__value">Coming soon</span>
+              <span className="system-row__value">Hover / select landmark</span>
             </div>
             <div className="system-row">
               <span className="system-row__name">Sound</span>
@@ -57,7 +53,7 @@ export function HUDShell({ background }: { background?: ReactNode }) {
         </div>
 
         <footer className="hud-footer">
-          <span className="hud-footer__text">Navigation / pending</span>
+          <span className="hud-footer__text">Landmark focus / ready</span>
           <span className="hud-footer__text">A digital world built by an engineer.</span>
         </footer>
       </div>

@@ -60,15 +60,21 @@
 - Constrain orbit and route camera transitions above building bounds.
 - Add temporary development controls for every landmark destination.
 
-## Phase 11 — Portfolio content, interaction, and motion (current)
+## Phase 11 — Landmark interaction (current)
+
+- Highlight landmark hover and selection, display registered names, and focus landmarks with the camera controller.
+- Support mouse and touch while suppressing selection after camera drags.
+- Keep interaction targets limited to registered landmarks; defer portfolio panels and project content.
+
+## Phase 12 — Portfolio content and motion
 
 - Gather real biography, project details, links, and visual references.
-- Define site navigation, scene narrative, interaction model, and mobile behavior.
-- Set a performance budget and accessibility targets before interactive scene work begins.
-- Add landmark focus, camera movement, project discovery, and accessible DOM equivalents.
+- Define site navigation, scene narrative, mobile behavior, performance budget, and accessibility targets.
+- Add project discovery and accessible DOM equivalents.
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
+- Connect GSAP transitions to UI and honor reduced-motion preferences.
 
-## Phase 12 — Release readiness
+## Phase 13 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.
