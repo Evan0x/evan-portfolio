@@ -8,6 +8,8 @@ interface ExperienceState {
   setMode: (mode: ExperienceMode) => void;
   cinematicQuality: CinematicQuality;
   setCinematicQuality: (quality: CinematicQuality) => void;
+  soundEnabled: boolean;
+  toggleSound: () => void;
 }
 
 export const useExperienceStore = create<ExperienceState>((set) => ({
@@ -15,4 +17,6 @@ export const useExperienceStore = create<ExperienceState>((set) => ({
   setMode: (mode) => set({ mode }),
   cinematicQuality: "balanced",
   setCinematicQuality: (cinematicQuality) => set({ cinematicQuality }),
+  soundEnabled: false,
+  toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
 }));

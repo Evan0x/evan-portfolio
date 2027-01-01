@@ -72,7 +72,14 @@
 - Route selection, camera completion, HUD status, loading, Escape, and browser Back through Zustand.
 - Reject invalid navigation and stale camera completion callbacks; verify interrupted and rapid requests with automated tests.
 
-## Phase 13 — Portfolio content and motion
+## Phase 13 — Interactive city HUD (current)
+
+- Add direct DOM navigation for each district and landmark.
+- Show live current location, selected building, and exploration instructions.
+- Add return-to-city, sound preference, graphics quality, and keyboard resume controls.
+- Adapt navigation to compact mobile layouts without covering the center city view.
+
+## Phase 14 — Portfolio content and motion
 
 - Gather real biography, project details, links, and visual references.
 - Define scene narrative, mobile behavior, performance budget, and accessibility targets.
@@ -80,7 +87,7 @@
 - Replace placeholder geometry with approved assets while retaining the registry and seeded plan.
 - Connect portfolio UI transitions to navigation and honor reduced-motion preferences.
 
-## Phase 14 — Release readiness
+## Phase 15 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

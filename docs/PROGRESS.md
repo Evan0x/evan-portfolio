@@ -4,6 +4,15 @@ Updated: 2026-12-31
 
 ## Current milestone
 
+### Phase 13 — Interactive city HUD
+
+- [x] Replace the oversized landing overlay with a compact cinematic HUD that leaves the center viewport open.
+- [x] Add direct district/landmark DOM controls, live location and selected-building labels, exploration guidance, and Back to city.
+- [x] Add shared-state sound preference and graphics quality controls.
+- [x] Add an expandable mobile destination menu and the `R` keyboard shortcut for returning to overview.
+- [x] Preserve visible focus indicators and live announcements for navigation/loading transitions.
+- [ ] Add audio playback when approved local sound assets and desired behavior are supplied; the current sound control stores the user preference only.
+
 ### Phase 12 — Application navigation state machine
 
 - [x] Add typed Booting, Overview, Flying to building, Building focused, Returning to overview, and Fallback mode states with explicit allowed destination phases.
@@ -186,3 +195,6 @@ Phase 11 validation: `npm run validate:city`, `npm run typecheck`, `npm run lint
 
 
 Phase 12 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Automated navigation assertions cover boot gating, focus and return, stale completion rejection, rapid focus replacement, fallback gating, and retry. Browser Back/Escape history behavior, actual GSAP interruption timing, and screen reader announcements still need manual browser verification; browser input/render verification remains unavailable in this environment.
+
+
+Phase 13 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Controls are wired to Zustand and direct landmark navigation uses the existing revision-safe camera API. The sound toggle persists only in in-memory application state because no approved audio assets or playback behavior are present. Browser-level responsive appearance and keyboard/screen-reader behavior still need manual verification.

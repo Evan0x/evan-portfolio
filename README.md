@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 12 adds a typed navigation state machine coordinating landmark selection, camera transitions, loading, fallback, Escape, and browser Back. Portfolio panels and project content are not implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 13 adds a responsive interactive city HUD with direct landmark navigation, live location status, graphics quality selection, a sound preference toggle, and keyboard return controls. Portfolio content panels and project content are not implemented.
 
 ## Getting started
 
@@ -56,11 +56,12 @@ npm run validate:city
 - `navigationMachine.ts` defines explicit valid app navigation phases and rejects stale camera completion revisions. `useCameraNavigationStore` coordinates hover, selection, camera requests, loading, and fallback. Only simplified landmark bounds handle pointer/touch input; decorative skyline and facade geometry remain non-interactive.
 - Canvas fills the HUD backdrop and follows viewport changes. Production uses demand rendering with a capped device pixel ratio; development uses a continuous loop so Stats can measure frames.
 - R3F owns the renderer and declarative geometries/materials. The canvas has browser-only capability, loading, error, context-loss, and non-WebGL fallbacks.
-- The HUD remains server-rendered. Its city and sound controls are visibly disabled until those experiences exist. The route loading boundary uses the reusable `LoadingScreen`.
+- The scene remains behind a compact DOM HUD. District and landmark buttons navigate directly through the shared Zustand machine; sound preference and graphics quality are also shared state. Mobile navigation expands into an accessible destination list, while the center viewport remains open for city geometry.
 - Motion is restrained and honors `prefers-reduced-motion`. Space Grotesk and IBM Plex Mono are bundled locally for consistent typography without a runtime font request.
 - Strict TypeScript and exact dependency versions plus `package-lock.json` make local and CI installs reproducible.
 - Portfolio entries stay in `src/data` so real project details can be added without coupling content to scene geometry.
 
 See [docs/CITY_ARCHITECTURE.md](docs/CITY_ARCHITECTURE.md) for the coordinate contract and scene tree, [docs/ROADMAP.md](docs/ROADMAP.md) for planned phases, and [docs/PROGRESS.md](docs/PROGRESS.md) for current status and open decisions.
+See [docs/HUD_ARCHITECTURE.md](docs/HUD_ARCHITECTURE.md) for HUD controls, responsive behavior, and state bindings.
 See [docs/NAVIGATION_ARCHITECTURE.md](docs/NAVIGATION_ARCHITECTURE.md) for state transitions, input behavior, and stale animation handling.
 See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) for Blender import, manifest, and performance recommendations.

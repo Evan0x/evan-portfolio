@@ -16,7 +16,17 @@ export function NavigationInputController() {
       if (state.phase === "overview" && previous.phase !== "overview") appHistoryEntry = false;
     });
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.repeat) return;
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      const isEditing = target instanceof HTMLElement
+        && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      if (isEditing) return;
+      if (event.key.toLowerCase() === "r") {
+        if (appHistoryEntry && useCameraNavigationStore.getState().phase !== "overview") window.history.back();
+        else useCameraNavigationStore.getState().returnToOverview();
+        return;
+      }
+      if (event.key !== "Escape") return;
       const state = useCameraNavigationStore.getState();
       if (appHistoryEntry && state.phase !== "overview") window.history.back();
       else state.escape();
