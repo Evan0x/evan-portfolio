@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 13 adds a responsive interactive city HUD with direct landmark navigation, live location status, graphics quality selection, a sound preference toggle, and keyboard return controls. Portfolio content panels and project content are not implemented.
+An immersive cyberpunk personal portfolio in progress. Phase 14 adds reusable accessible portfolio panels that open after the camera reaches each landmark. Content is structured in `src/data` and visibly marked as placeholder until verified portfolio information is supplied.
 
 ## Getting started
 
@@ -59,9 +59,10 @@ npm run validate:city
 - The scene remains behind a compact DOM HUD. District and landmark buttons navigate directly through the shared Zustand machine; sound preference and graphics quality are also shared state. Mobile navigation expands into an accessible destination list, while the center viewport remains open for city geometry.
 - Motion is restrained and honors `prefers-reduced-motion`. Space Grotesk and IBM Plex Mono are bundled locally for consistent typography without a runtime font request.
 - Strict TypeScript and exact dependency versions plus `package-lock.json` make local and CI installs reproducible.
-- Portfolio entries stay in `src/data` so real project details can be added without coupling content to scene geometry.
+- Portfolio entries and landmark presentation data stay in `src/data/portfolio.ts`; `PortfolioPanel` renders reusable project, image, technology, link, research, timeline, and resume sections without coupling facts to scene geometry. Panel visibility follows the camera-completed navigation state.
 
 See [docs/CITY_ARCHITECTURE.md](docs/CITY_ARCHITECTURE.md) for the coordinate contract and scene tree, [docs/ROADMAP.md](docs/ROADMAP.md) for planned phases, and [docs/PROGRESS.md](docs/PROGRESS.md) for current status and open decisions.
+See [docs/PORTFOLIO_PANEL_ARCHITECTURE.md](docs/PORTFOLIO_PANEL_ARCHITECTURE.md) for panel visibility, content shape, and focus behavior.
 See [docs/HUD_ARCHITECTURE.md](docs/HUD_ARCHITECTURE.md) for HUD controls, responsive behavior, and state bindings.
 See [docs/NAVIGATION_ARCHITECTURE.md](docs/NAVIGATION_ARCHITECTURE.md) for state transitions, input behavior, and stale animation handling.
 See [docs/ASSET_PIPELINE.md](docs/ASSET_PIPELINE.md) for Blender import, manifest, and performance recommendations.

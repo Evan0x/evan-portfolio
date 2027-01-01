@@ -1,8 +1,18 @@
 # Progress
 
-Updated: 2026-12-31
+Updated: 2027-01-01
 
 ## Current milestone
+
+### Phase 14 — Portfolio panel system
+
+- [x] Add typed, per-landmark portfolio content separate from rendering components.
+- [x] Provide reusable project cards with image/caption, technology tags, external link, and resume download support.
+- [x] Render research summaries and timeline entries with semantic HTML and clearly labeled placeholders.
+- [x] Open the matching panel only after its landmark camera transition completes; hide it on return or replacement flight.
+- [x] Move focus to the panel heading on open and restore it to the initiating or visible landmark control on close.
+- [x] Support Escape, visible close/back, scrollable desktop/mobile layouts, and automated full exploration cycles for all five landmarks.
+- [ ] Replace placeholder portfolio claims, links, dates, and image assets when verified content is supplied.
 
 ### Phase 13 — Interactive city HUD
 
@@ -19,7 +29,7 @@ Updated: 2026-12-31
 - [x] Coordinate selected/hovered landmarks, versioned camera requests, scene loading, and fallback in one Zustand store.
 - [x] Reject focus while booting/fallback and ignore stale camera completion callbacks by revision and expected phase.
 - [x] Route direct landmark navigation, Escape, and browser Back through the camera navigation API; rapid focus input replaces the prior request.
-- [x] Keep the HUD status synchronized with navigation and announce loading status; portfolio panel visibility remains disabled until panels exist.
+- [x] Keep the HUD status synchronized with navigation and announce loading status; portfolio panel visibility is now driven by the completed building-focus state.
 - [x] Add Node-based automated transition checks and document the state architecture in `docs/NAVIGATION_ARCHITECTURE.md`.
 
 ### Phase 11 — Landmark building interaction
@@ -198,3 +208,6 @@ Phase 12 validation: `npm run test:navigation`, `npm run validate:city`, `npm ru
 
 
 Phase 13 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Controls are wired to Zustand and direct landmark navigation uses the existing revision-safe camera API. The sound toggle persists only in in-memory application state because no approved audio assets or playback behavior are present. Browser-level responsive appearance and keyboard/screen-reader behavior still need manual verification.
+
+
+Phase 14 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The navigation workflow test visits every landmark, verifies camera-arrival panel visibility, schema coverage, return/close behavior, interrupted request rejection, and fallback gating. Browser focus behavior and responsive panel legibility still need manual assistive-technology/device review. Real project details, verified outbound links, resume file, and image assets remain unresolved and are shown as placeholders.

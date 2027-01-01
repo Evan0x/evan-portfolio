@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds the responsive DOM city HUD on top of the typed navigation state machine. Keep portfolio content panels and project content out until they are requested.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds accessible portfolio panels that open after revision-safe camera focus, using clearly marked placeholder content until verified portfolio facts are supplied.
 
 ## Boundaries
 
@@ -19,7 +19,7 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 - Keep each landmark's stable ID and future bounds/camera metadata in `buildingRegistry.ts`. Compose visual forms from reusable parts, and route optional GLB replacement through `LandmarkGeometry`.
 - Record every shipped or proposed asset's local path, source, license, attribution, and optimization status in `src/config/assets/assetManifest.ts`. Do not add externally hosted assets without explicit provenance.
 - Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.
-- Keep all HUD controls keyboard accessible, responsive on touch devices, and usable when WebGL is unavailable. Bind new navigation controls to the shared Zustand application state.
+- Keep all HUD and portfolio-panel controls keyboard accessible, responsive on touch devices, and usable when WebGL is unavailable. Bind navigation and panel visibility to the shared Zustand application state. Keep portfolio facts in `src/data`, separate from rendering components, and label unsupplied facts as placeholders.
 
 ## Before handing off work
 

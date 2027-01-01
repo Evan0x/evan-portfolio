@@ -6,6 +6,8 @@ import { buildingRegistry, landmarkIds } from "@/config/city/buildingRegistry";
 import { cityConfig } from "@/config/city/cityConfig";
 import { useCameraNavigationStore } from "@/state/useCameraNavigationStore";
 import { useExperienceStore } from "@/state/useExperienceStore";
+import { navigationVisibility } from "@/state/navigationMachine";
+import { PortfolioPanel } from "@/ui/PortfolioPanel";
 
 const qualityOptions = [
   { value: "low", label: "Low" },
@@ -30,6 +32,7 @@ export function CityHUD() {
   const isOverview = phase === "overview";
   const canNavigate = phase !== "booting" && phase !== "fallback-mode";
   const location = isOverview ? "City overview" : selectedBuilding?.displayName ?? "City overview";
+  const showPortfolioPanel = navigationVisibility(phase).portfolioPanelVisible && selectedId !== null;
 
   const navigate = (id: typeof landmarkIds[number]) => {
     focusBuilding(id);
@@ -49,6 +52,7 @@ export function CityHUD() {
                 key={id}
                 type="button"
                 className="city-hud__district"
+                data-landmark-trigger={id}
                 aria-current={selectedId === id ? "location" : undefined}
                 disabled={!canNavigate}
                 onClick={() => navigate(id)}
@@ -78,6 +82,7 @@ export function CityHUD() {
           <button
             type="button"
             className="city-hud__menu-toggle"
+            data-nav-menu-toggle
             aria-expanded={mobileMenuOpen}
             aria-controls="city-mobile-navigation"
             onClick={() => setMobileMenuOpen((open) => !open)}
@@ -87,7 +92,7 @@ export function CityHUD() {
         </div>
       </header>
 
-      <section className="city-hud__location glass-panel" aria-label="Current city location">
+      <section className="city-hud__location glass-panel" aria-label="Current city location" hidden={showPortfolioPanel}>
         <span className="city-hud__eyebrow">Current location / {activeDistrict.displayName}</span>
         <h1 className="city-hud__location-name" aria-live="polite">{location}</h1>
         <p className="city-hud__instructions">
@@ -120,12 +125,14 @@ export function CityHUD() {
       >
         <span className="city-hud__eyebrow">Select destination</span>
         {landmarkIds.map((id) => (
-          <button key={id} type="button" disabled={!canNavigate} aria-current={selectedId === id ? "location" : undefined} onClick={() => navigate(id)}>
+          <button key={id} type="button" data-landmark-trigger={id} disabled={!canNavigate} aria-current={selectedId === id ? "location" : undefined} onClick={() => navigate(id)}>
             <span>{cityConfig.districts.find((district) => district.id === buildingRegistry[id].districtId)?.displayName}</span>
             <span>{buildingRegistry[id].displayName} ↗</span>
           </button>
         ))}
       </nav>
+
+      <PortfolioPanel landmarkId={selectedId} open={showPortfolioPanel} />
 
       <div className="city-hud__shortcut" aria-hidden="true">R / RESUME CITY</div>
     </div>

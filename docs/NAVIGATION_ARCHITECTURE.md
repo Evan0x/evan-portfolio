@@ -15,6 +15,6 @@ Fallback mode -> Booting (retry)
 
 A new building focus can replace an in-flight focus or return request. Escape and browser Back request a return only while a camera destination is active. The input controller adds a history entry for a building focus, so the browser Back button and Escape both return through the same camera API. Direct navigation uses `cameraNavigation.focusBuilding(id)` and registry validation.
 
-The HUD reads a small client-side status component from Zustand while the rest of the HUD remains server-rendered. Loading state covers boot and camera movement; fallback state is reported to the user while the HUD remains visible. The portfolio panel visibility selector remains false until portfolio panels are implemented.
+The HUD reads a small client-side status component from Zustand while the rest of the HUD remains server-rendered. Loading state covers boot and camera movement; fallback state is reported to the user while the HUD remains visible. Portfolio panel visibility is derived from `building-focused` state, so a panel opens only after the latest camera request completes successfully and closes as soon as a return or replacement flight begins.
 
 `npm run test:navigation` exercises boot gating, valid focus/return flows, stale completion rejection, rapid focus replacement, fallback gating, and retry. It runs the pure state machine with Node assertions and does not require a browser or WebGL.

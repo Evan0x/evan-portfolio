@@ -81,7 +81,7 @@ export function navigationInputEvent(state: NavigationMachineState, input: "ESCA
 export function navigationVisibility(phase: NavigationPhase) {
   return {
     hudVisible: true,
-    portfolioPanelVisible: phase === "building-focused" && false,
+    portfolioPanelVisible: phase === "building-focused",
     loading: phase === "booting" || phase === "flying-to-building" || phase === "returning-to-overview",
     fallbackVisible: phase === "fallback-mode",
   } as const;
