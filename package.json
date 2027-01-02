@@ -9,7 +9,8 @@
     "validate:city": "node scripts/validate-city.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test:navigation": "node scripts/validate-navigation.mjs"
+    "test:navigation": "node scripts/validate-navigation.mjs",
+    "test:portfolio": "node scripts/validate-portfolio.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

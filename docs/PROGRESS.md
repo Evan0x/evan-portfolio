@@ -1,8 +1,17 @@
 # Progress
 
-Updated: 2027-01-01
+Updated: 2027-01-02
 
 ## Current milestone
+
+### Phase 14.5 — Portfolio content preparation
+
+- [x] Read the supplied one-page resume as primary and compare supplementary `reference/portfolio.md`; the requested `portfolio-info.md` is absent.
+- [x] Extract and categorize resume-sourced education, projects, experience, award, skills, activities, and network links into a typed five-building data model.
+- [x] Keep supplementary-only career/research claims in a review-only module that the UI does not import.
+- [x] Exclude the resume PDF, phone number, and location from public assets/routes; leave resume download disabled.
+- [x] Ignore the full `reference/` directory and add a content audit with missing/conflicting items and owner approvals.
+- [ ] Obtain owner approval for public contact details, time-sensitive education facts, the 48% Syllapin metric, and supplementary research claims.
 
 ### Phase 14 — Portfolio panel system
 
@@ -211,3 +220,6 @@ Phase 13 validation: `npm run test:navigation`, `npm run validate:city`, `npm ru
 
 
 Phase 14 validation: `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. The navigation workflow test visits every landmark, verifies camera-arrival panel visibility, schema coverage, return/close behavior, interrupted request rejection, and fallback gating. Browser focus behavior and responsive panel legibility still need manual assistive-technology/device review. Real project details, verified outbound links, resume file, and image assets remain unresolved and are shown as placeholders.
+
+
+Phase 14.5 validation: PDF text extraction and visual render inspection completed for the supplied one-page resume; `npm run test:portfolio`, `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Privacy checks confirm no phone, location, public resume path, or review-only module import in the portfolio panel. The resume PDF itself remains in ignored `reference/` and was not copied to `public/`. Repository claims from the supplementary Markdown were not externally verified.

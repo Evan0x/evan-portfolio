@@ -1,74 +1,352 @@
 import type { LandmarkId } from "@/config/city/buildingRegistry";
 
+export type PortfolioSource = "resume" | "supplemental" | "not-supplied";
+export type PortfolioReviewStatus = "resume-source" | "owner-review" | "missing";
+export type PortfolioItemKind =
+  | "about"
+  | "education"
+  | "interest"
+  | "project"
+  | "skill-group"
+  | "research"
+  | "publication"
+  | "experience"
+  | "hackathon"
+  | "award"
+  | "entrepreneurial-project"
+  | "profile-link"
+  | "contact"
+  | "resume-download";
+
+export interface PortfolioLink {
+  readonly label: string;
+  readonly href: string | null;
+  readonly external: boolean;
+}
+
 export interface PortfolioImage {
   readonly src: string | null;
   readonly alt: string;
   readonly caption: string;
 }
 
-export interface PortfolioProject {
-  readonly slug: string;
+export interface PortfolioItem {
+  readonly id: string;
+  readonly kind: PortfolioItemKind;
   readonly title: string;
   readonly summary: string;
-  readonly technologies: readonly string[];
-  readonly image: PortfolioImage;
-  readonly externalLinks: readonly { readonly label: string; readonly href: string | null }[];
+  readonly source: PortfolioSource;
+  readonly reviewStatus: PortfolioReviewStatus;
+  readonly period?: string;
+  readonly tags?: readonly string[];
+  readonly links?: readonly PortfolioLink[];
+  readonly image?: PortfolioImage | null;
 }
 
-export interface PortfolioTimelineEntry {
-  readonly period: string;
+export interface PortfolioSection {
+  readonly id: string;
   readonly title: string;
-  readonly description: string;
+  readonly items: readonly PortfolioItem[];
 }
 
 export interface LandmarkPortfolioContent {
+  readonly landmarkId: LandmarkId;
   readonly title: string;
   readonly eyebrow: string;
-  readonly summary: string;
-  readonly isPlaceholder: boolean;
-  readonly projects: readonly PortfolioProject[];
-  readonly timeline: readonly PortfolioTimelineEntry[];
-  readonly researchSummary?: string;
-  readonly resumeDownload: { readonly label: string; readonly href: string | null };
+  readonly sections: readonly PortfolioSection[];
 }
 
-const placeholderProject = (slug: string, title: string): PortfolioProject => ({
-  slug,
-  title: `${title} — details pending`,
-  summary: "Placeholder content. Replace with an approved project description and verified outcomes.",
-  technologies: [],
-  image: {
-    src: null,
-    alt: `Placeholder image for ${title}`,
-    caption: "Project image pending supplied portfolio assets.",
-  },
-  externalLinks: [{ label: "Project link pending", href: null }],
+const resumeItem = (item: Omit<PortfolioItem, "source" | "reviewStatus">): PortfolioItem => ({
+  ...item,
+  source: "resume",
+  reviewStatus: "resume-source",
 });
 
-const placeholderTimeline: readonly PortfolioTimelineEntry[] = [{
-  period: "Dates pending",
-  title: "Experience entry pending",
-  description: "Add verified role, education, or milestone information here.",
-}];
-
-const placeholderContent = (title: string, eyebrow: string, projectSlug: string): LandmarkPortfolioContent => ({
-  title,
-  eyebrow,
-  summary: "Placeholder portfolio summary. Replace this text with visitor-approved content.",
-  isPlaceholder: true,
-  projects: [placeholderProject(projectSlug, title)],
-  timeline: placeholderTimeline,
-  resumeDownload: { label: "Resume download pending", href: null },
+const missingItem = (item: Omit<PortfolioItem, "source" | "reviewStatus">): PortfolioItem => ({
+  ...item,
+  source: "not-supplied",
+  reviewStatus: "missing",
 });
 
-/** Content is intentionally separate from rendering and remains explicitly marked until supplied. */
+const projectImage = (title: string): PortfolioImage => ({
+  src: null,
+  alt: `${title} project image placeholder`,
+  caption: "Project image not supplied.",
+});
+
+const projectLink = (label: string, href: string): PortfolioLink => ({ label, href, external: true });
+
 export const landmarkPortfolioContent: Readonly<Record<LandmarkId, LandmarkPortfolioContent>> = {
-  "central-hq": placeholderContent("Central HQ", "Portfolio overview", "central-hq-project"),
-  "engineering-tower": placeholderContent("Engineering Tower", "Engineering projects", "engineering-project"),
-  "ai-research-lab": {
-    ...placeholderContent("AI Research Lab", "Research and experiments", "ai-research-project"),
-    researchSummary: "Research summary pending supplied, verified portfolio content.",
+  "central-hq": {
+    landmarkId: "central-hq",
+    title: "Central HQ",
+    eyebrow: "About / Education / Direction",
+    sections: [
+      {
+        id: "about",
+        title: "About me",
+        items: [resumeItem({
+          id: "profile-summary",
+          kind: "about",
+          title: "Evan Yibole",
+          summary: "Computer Science student pursuing a B.S. in Computer Science at George Mason University. The supplied resume lists a 3.81/4.0 GPA and expected graduation in May 2029.",
+          tags: ["Software engineering", "AI inference"],
+        })],
+      },
+      {
+        id: "education",
+        title: "Education",
+        items: [resumeItem({
+          id: "gmu-computer-science",
+          kind: "education",
+          title: "George Mason University — B.S. in Computer Science",
+          summary: "GPA 3.81/4.0. Expected May 2029. Coursework listed: Object-Oriented Programming, Discrete Math, Data Structures & Algorithms, and Web Programming. Additional training: AI Engineering 301 (CodePath).",
+          period: "Expected May 2029",
+        })],
+      },
+      {
+        id: "career-interests",
+        title: "Career interests",
+        items: [missingItem({
+          id: "career-interests-review",
+          kind: "interest",
+          title: "Career interests pending review",
+          summary: "Career interests are not stated in the resume. Supplementary draft content is held for owner review.",
+        })],
+      },
+    ],
   },
-  "innovation-hub": placeholderContent("Innovation Hub", "Selected work", "innovation-project"),
-  "network-tower": placeholderContent("Network Tower", "Systems and infrastructure", "network-project"),
+  "engineering-tower": {
+    landmarkId: "engineering-tower",
+    title: "Engineering Tower",
+    eyebrow: "Software / Projects / Stack",
+    sections: [
+      {
+        id: "software-projects",
+        title: "Software engineering projects",
+        items: [
+          resumeItem({
+            id: "syllapin",
+            kind: "project",
+            title: "Syllapin — Founder & Software Engineer",
+            period: "2026–Present",
+            summary: "Built a Java and Spring Boot API using Apache PDFBox and Gemini to extract assignment, quiz, and exam dates from syllabi for downloadable .ics calendars. Built a React review and edit interface with upload validation, source-quote verification, and Spring MVC tests. Automated tests with GitHub Actions and reduced Docker image size by 48% with multi-stage builds.",
+            tags: ["Java", "Spring Boot", "React", "Apache PDFBox", "Gemini", "GitHub Actions", "Docker"],
+            image: projectImage("Syllapin"),
+            links: [projectLink("GitHub repository", "https://github.com/Evan0x/Syllapin")],
+          }),
+          resumeItem({
+            id: "aveloop",
+            kind: "project",
+            title: "AveLoop — Wajo Hackathon",
+            period: "October 2026",
+            summary: "Built a parser for medications, follow-ups, and warning signs in discharge notes or photos, with a review screen for confirming dates. Integrated Fo’s voice agent via MCP for reminders, clinic or pharmacy calls, and spoken playback of an approved plan.",
+            tags: ["MCP", "Voice agent"],
+            image: projectImage("AveLoop"),
+            links: [projectLink("Demo", "https://aveloop.vercel.app")],
+          }),
+          resumeItem({
+            id: "avelamed",
+            kind: "project",
+            title: "AvelaMed — AugieHack Health Track",
+            period: "April 2026",
+            summary: "Contributed to backend development and interface design for a full-stack healthcare application with a multi-page patient and results workflow. Earned an Honorable Mention in the health track.",
+            image: projectImage("AvelaMed"),
+            links: [projectLink("Demo", "https://avelamed.vercel.app")],
+          }),
+        ],
+      },
+      {
+        id: "programming-languages",
+        title: "Programming languages",
+        items: [resumeItem({
+          id: "languages",
+          kind: "skill-group",
+          title: "Languages listed on the resume",
+          summary: "",
+          tags: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "HTML/CSS", "C++", "Rust", "Go", "Kotlin"],
+        })],
+      },
+      {
+        id: "technical-skills-stack",
+        title: "Technical skills / technology stack",
+        items: [
+          resumeItem({ id: "frameworks", kind: "skill-group", title: "Frameworks & libraries", summary: "", tags: ["React", "Next.js", "Node.js", "Express", "Spring Boot", "JUnit", "Sentence Transformers", "FastAPI", "PyTorch"] }),
+          resumeItem({ id: "databases-data-tools", kind: "skill-group", title: "Databases & data tools", summary: "", tags: ["Supabase", "PostgreSQL", "pgvector", "MongoDB", "Pandas", "NumPy", "Matplotlib"] }),
+          resumeItem({ id: "developer-tools", kind: "skill-group", title: "Tools & platforms", summary: "", tags: ["AWS", "Docker", "Git", "GitHub Actions", "Linux", "REST APIs", "OAuth", "LLM API"] }),
+        ],
+      },
+    ],
+  },
+  "ai-research-lab": {
+    landmarkId: "ai-research-lab",
+    title: "AI Research Lab",
+    eyebrow: "Inference / Search / Research",
+    sections: [
+      {
+        id: "memflow",
+        title: "MemFlow",
+        items: [resumeItem({
+          id: "memflow-project",
+          kind: "project",
+          title: "MemFlow — Adaptive Tensor Memory Management Engine",
+          period: "In progress",
+          summary: "The resume describes an AI inference engine using hierarchical RAM–SSD tensor storage, dynamic memory allocation, and layer-wise model execution under configurable memory constraints. It also describes a cost-aware adaptive eviction algorithm and concurrent tensor prefetching. No performance measurements are supplied.",
+          tags: ["AI inference", "Tensor memory", "Adaptive eviction", "Prefetching"],
+          image: projectImage("MemFlow"),
+          links: [projectLink("GitHub repository", "https://github.com/Evan0x/MemFlow")],
+        })],
+      },
+      {
+        id: "ai-infrastructure",
+        title: "AI infrastructure projects",
+        items: [missingItem({
+          id: "llm-inference-benchmark",
+          kind: "research",
+          title: "Additional AI infrastructure project pending review",
+          summary: "The supplied resume does not list an inference benchmark project. Supplementary project notes are held for owner review and repository verification.",
+        })],
+      },
+      {
+        id: "machine-learning",
+        title: "Machine learning",
+        items: [missingItem({
+          id: "machine-learning-experience-missing",
+          kind: "research",
+          title: "Additional machine-learning work not supplied",
+          summary: "The resume lists PyTorch and Sentence Transformers in the technology skills section but does not provide a separate machine-learning project or publication record beyond MemFlow.",
+        })],
+      },
+      {
+        id: "rag-semantic-search",
+        title: "RAG & semantic search",
+        items: [
+          resumeItem({
+            id: "knobull-semantic-search",
+            kind: "research",
+            title: "Semantic and hybrid search at Knobull",
+            summary: "The resume describes a Python ingestion pipeline using a locally hosted Sentence Transformer model and Supabase/pgvector, plus an Express hybrid search API combining semantic and full-text results with Reciprocal Rank Fusion. RAG is not named in the resume.",
+            tags: ["Sentence Transformers", "Supabase", "pgvector", "Semantic search", "Reciprocal Rank Fusion"],
+          }),
+          missingItem({
+            id: "rag-details-missing",
+            kind: "research",
+            title: "RAG project details not supplied",
+            summary: "No project explicitly described as retrieval-augmented generation appears in the supplied resume. Confirm whether the Knobull work should be described as RAG.",
+          }),
+        ],
+      },
+      {
+        id: "research-publications",
+        title: "Research & publications",
+        items: [
+          missingItem({
+            id: "additional-research-review",
+            kind: "research",
+            title: "Supplemental research information pending review",
+            summary: "No additional research project or publication is listed in the resume. Supplementary research notes are held for owner review; no publication claim is made.",
+          }),
+        ],
+      },
+    ],
+  },
+  "innovation-hub": {
+    landmarkId: "innovation-hub",
+    title: "Innovation Hub",
+    eyebrow: "Experience / Hackathons / Recognition",
+    sections: [
+      {
+        id: "internships-work-experience",
+        title: "Internships & work experience",
+        items: [resumeItem({
+          id: "knobull-internship",
+          kind: "experience",
+          title: "Software Engineering Intern — Knobull, Inc.",
+          period: "May–August 2026",
+          summary: "Built a Python ingestion pipeline that chunked course text, generated embeddings with a locally hosted Sentence Transformer model, and stored them in Supabase with pgvector. Built an Express hybrid search API using semantic and full-text results with Reciprocal Rank Fusion. Improved React accessibility and mobile layouts with ARIA attributes and responsive breakpoints.",
+          tags: ["Python", "Sentence Transformers", "Supabase", "pgvector", "Express", "React", "ARIA"],
+        })],
+      },
+      {
+        id: "hackathons",
+        title: "Hackathons",
+        items: [
+          resumeItem({ id: "wajo-hackathon", kind: "hackathon", title: "Wajo Hackathon — AveLoop", period: "October 2026", summary: "Built AveLoop, a discharge-instructions parser with a review workflow and voice-agent integration." }),
+          resumeItem({ id: "augiehack", kind: "hackathon", title: "AugieHack Health Track — AvelaMed", period: "April 2026", summary: "Contributed to backend development and interface design for a full-stack healthcare application." }),
+        ],
+      },
+      {
+        id: "awards",
+        title: "Awards",
+        items: [resumeItem({
+          id: "avelamed-honorable-mention",
+          kind: "award",
+          title: "Honorable Mention — AugieHack Health Track",
+          period: "April 2026",
+          summary: "The resume attributes this recognition to AvelaMed.",
+        })],
+      },
+      {
+        id: "entrepreneurial-projects",
+        title: "Entrepreneurial projects",
+        items: [resumeItem({
+          id: "syllapin-founder",
+          kind: "entrepreneurial-project",
+          title: "Syllapin — Founder & Software Engineer",
+          period: "2026–Present",
+          summary: "The resume lists a founder role and describes a syllabus-to-calendar application. See Engineering Tower for the implementation details.",
+          links: [projectLink("GitHub repository", "https://github.com/Evan0x/Syllapin")],
+        })],
+      },
+      {
+        id: "activities",
+        title: "Activities",
+        items: [resumeItem({
+          id: "student-activities",
+          kind: "experience",
+          title: "Student activities",
+          summary: "Google Developer Student Club, Game Development Club, InterVarsity, and LeetCode Club.",
+        })],
+      },
+    ],
+  },
+  "network-tower": {
+    landmarkId: "network-tower",
+    title: "Network Tower",
+    eyebrow: "Profiles / Contact / Resume",
+    sections: [
+      {
+        id: "professional-profiles",
+        title: "Professional profiles",
+        items: [
+          resumeItem({ id: "github-profile", kind: "profile-link", title: "GitHub", summary: "", links: [projectLink("github.com/Evan0x", "https://github.com/Evan0x")] }),
+          resumeItem({ id: "linkedin-profile", kind: "profile-link", title: "LinkedIn", summary: "", links: [projectLink("linkedin.com/in/evanyibole", "https://linkedin.com/in/evanyibole")] }),
+          resumeItem({ id: "portfolio-profile", kind: "profile-link", title: "Existing portfolio", summary: "", links: [projectLink("evan0x.github.io", "https://evan0x.github.io")] }),
+        ],
+      },
+      {
+        id: "professional-contact",
+        title: "Professional contact",
+        items: [resumeItem({
+          id: "professional-email",
+          kind: "contact",
+          title: "Professional email",
+          summary: "Professional contact address listed in the supplied resume. Confirm it remains the preferred public contact before launch.",
+          links: [{ label: "fyibole@gmu.edu", href: "mailto:fyibole@gmu.edu", external: false }],
+        })],
+      },
+      {
+        id: "resume-download",
+        title: "Resume download",
+        items: [missingItem({
+          id: "public-resume",
+          kind: "resume-download",
+          title: "Public resume not published",
+          summary: "The private reference PDF remains outside public assets. Supply and approve a public-safe copy before enabling a download.",
+        })],
+      },
+    ],
+  },
 };
+
+export const portfolioLandmarkIds = Object.freeze(Object.keys(landmarkPortfolioContent) as LandmarkId[]);

@@ -79,13 +79,19 @@
 - Add return-to-city, sound preference, graphics quality, and keyboard resume controls.
 - Adapt navigation to compact mobile layouts without covering the center city view.
 
-## Phase 14 — Portfolio panels and content model (current)
+## Phase 14 — Portfolio panels and content model (complete)
 
 - Open the selected landmark panel only after its camera transition completes.
-- Keep project cards, images, technologies, external links, research summaries, timelines, and resume links in typed portfolio data.
+- Keep project cards, images, technologies, external links, research summaries, and resume links in typed portfolio data.
 - Provide semantic DOM sections, keyboard close behavior, focus management, and responsive reading layouts.
 - Clearly mark all unsupplied content as placeholder until verified details and assets are supplied.
 - Gather real biography, project details, links, and visual references to replace placeholders.
+
+## Phase 14.5 — Portfolio content preparation (current)
+
+- Extract primary resume facts into typed content assigned to the five landmarks.
+- Keep supplementary-only claims in owner-review drafts and document missing/conflicting facts.
+- Keep reference documents private and withhold the resume download pending public-version approval.
 
 ## Phase 15 — Release readiness
 

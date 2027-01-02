@@ -44,12 +44,13 @@ for (const id of landmarkIds) {
   const content = landmarkPortfolioContent[id];
   assert.ok(content, `${id}: portfolio data exists`);
   assert.equal(content.title, buildingRegistry[id].displayName, `${id}: panel title matches registry`);
-  assert.equal(content.isPlaceholder, true, `${id}: unsupplied information is labeled placeholder`);
-  assert.ok(content.projects.length > 0, `${id}: project cards are available`);
-  assert.ok(content.timeline.length > 0, `${id}: timeline entries are available`);
-  assert.ok(content.resumeDownload, `${id}: resume slot is available`);
-  for (const project of content.projects) {
-    assert.ok(project.image && project.technologies && project.externalLinks, `${id}: project supports image, tags, and links`);
+  assert.ok(content.sections.length > 0, `${id}: categorized portfolio data is available`);
+  const items = content.sections.flatMap((section) => section.items);
+  assert.ok(items.length > 0, `${id}: panel has structured content entries`);
+  for (const item of items) {
+    assert.ok(item.source && item.reviewStatus, `${id}: entries identify provenance and review status`);
+    if (item.kind === "project") assert.ok(item.image && item.links, `${id}: project supports image and external-link fields`);
+    if (item.tags) assert.ok(Array.isArray(item.tags), `${id}: project tags are structured`);
   }
 
   revision += 1;

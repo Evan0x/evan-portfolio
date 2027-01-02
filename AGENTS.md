@@ -18,9 +18,9 @@ Build an immersive 3D cyberpunk personal portfolio while keeping the experience 
 - Attach pointer handlers only to simplified registry landmark bounds. Keep hovered and selected landmark IDs in shared state; ignore clicks that exceed the camera drag threshold.
 - Keep each landmark's stable ID and future bounds/camera metadata in `buildingRegistry.ts`. Compose visual forms from reusable parts, and route optional GLB replacement through `LandmarkGeometry`.
 - Record every shipped or proposed asset's local path, source, license, attribution, and optimization status in `src/config/assets/assetManifest.ts`. Do not add externally hosted assets without explicit provenance.
-- Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`.
+- Do not invent personal biography, project claims, or external links. Add supplied or verified content to `src/data`. Keep `reference/` ignored and never copy private source documents into `public/` or route them through the App Router.
 - Keep all HUD and portfolio-panel controls keyboard accessible, responsive on touch devices, and usable when WebGL is unavailable. Bind navigation and panel visibility to the shared Zustand application state. Keep portfolio facts in `src/data`, separate from rendering components, and label unsupplied facts as placeholders.
 
 ## Before handing off work
 
-Run `npm run validate:city`, `npm run test:navigation`, `npm run typecheck`, `npm run lint`, and `npm run build`. Update `docs/PROGRESS.md` with what changed, validation results, and unresolved decisions. Do not commit or push unless explicitly asked.
+Run `npm run validate:city`, `npm run test:navigation`, `npm run test:portfolio`, `npm run typecheck`, `npm run lint`, and `npm run build`. Update `docs/PROGRESS.md` with what changed, validation results, and unresolved decisions. Do not commit or push unless explicitly asked.

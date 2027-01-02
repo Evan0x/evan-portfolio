@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 14 adds reusable accessible portfolio panels that open after the camera reaches each landmark. Content is structured in `src/data` and visibly marked as placeholder until verified portfolio information is supplied.
+An immersive cyberpunk personal portfolio in progress. Phase 14.5 organizes resume-sourced facts into typed content for five landmark panels. Supplementary claims remain in a review-only module, and the private resume is not linked or copied into public assets.
 
 ## Getting started
 
@@ -22,6 +22,8 @@ npm run typecheck
 npm run lint
 npm run build
 npm run validate:city
+npm run test:navigation
+npm run test:portfolio
 ```
 
 `npm start` serves a production build.
@@ -59,9 +61,10 @@ npm run validate:city
 - The scene remains behind a compact DOM HUD. District and landmark buttons navigate directly through the shared Zustand machine; sound preference and graphics quality are also shared state. Mobile navigation expands into an accessible destination list, while the center viewport remains open for city geometry.
 - Motion is restrained and honors `prefers-reduced-motion`. Space Grotesk and IBM Plex Mono are bundled locally for consistent typography without a runtime font request.
 - Strict TypeScript and exact dependency versions plus `package-lock.json` make local and CI installs reproducible.
-- Portfolio entries and landmark presentation data stay in `src/data/portfolio.ts`; `PortfolioPanel` renders reusable project, image, technology, link, research, timeline, and resume sections without coupling facts to scene geometry. Panel visibility follows the camera-completed navigation state.
+- Resume-sourced portfolio entries stay in `src/data/portfolio.ts`; supplemental claims needing owner review stay in `src/data/portfolio-review-draft.ts`, which the UI does not import. `PortfolioPanel` renders reusable sections without coupling facts to scene geometry. The actual reference PDF is ignored and never copied to public assets. Panel visibility follows the camera-completed navigation state.
 
 See [docs/CITY_ARCHITECTURE.md](docs/CITY_ARCHITECTURE.md) for the coordinate contract and scene tree, [docs/ROADMAP.md](docs/ROADMAP.md) for planned phases, and [docs/PROGRESS.md](docs/PROGRESS.md) for current status and open decisions.
+See [docs/CONTENT_AUDIT.md](docs/CONTENT_AUDIT.md) for extracted facts, missing information, provenance, privacy handling, and review items.
 See [docs/PORTFOLIO_PANEL_ARCHITECTURE.md](docs/PORTFOLIO_PANEL_ARCHITECTURE.md) for panel visibility, content shape, and focus behavior.
 See [docs/HUD_ARCHITECTURE.md](docs/HUD_ARCHITECTURE.md) for HUD controls, responsive behavior, and state bindings.
 See [docs/NAVIGATION_ARCHITECTURE.md](docs/NAVIGATION_ARCHITECTURE.md) for state transitions, input behavior, and stale animation handling.
