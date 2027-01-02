@@ -2,7 +2,7 @@
 
 ## Project intent
 
-Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone adds accessible portfolio panels that open after revision-safe camera focus, using clearly marked placeholder content until verified portfolio facts are supplied.
+Build an immersive 3D cyberpunk personal portfolio while keeping the experience usable without WebGL. The current milestone implements the Central HQ personnel dossier using owner-supplied identity/interests and resume-sourced education, with unknown background/philosophy fields held for review.
 
 ## Boundaries
 

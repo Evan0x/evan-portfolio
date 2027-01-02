@@ -2,7 +2,7 @@
 
 **A DIGITAL WORLD BUILT BY AN ENGINEER.**
 
-An immersive cyberpunk personal portfolio in progress. Phase 14.5 organizes resume-sourced facts into typed content for five landmark panels. Supplementary claims remain in a review-only module, and the private resume is not linked or copied into public assets.
+An immersive cyberpunk personal portfolio in progress. Phase 15 presents Central HQ as a futuristic personnel dossier using typed, owner-supplied content and resume-sourced education. Unknown engineering philosophy and personal-background details are marked for owner review.
 
 ## Getting started
 

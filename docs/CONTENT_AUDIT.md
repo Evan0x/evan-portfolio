@@ -72,3 +72,10 @@ Updated: 2027-01-02
 - Confirm current GPA, expected graduation date, and Syllapin 48% metric.
 - Supply project imagery and an approved public resume PDF after removing anything you do not want distributed.
 - Until the public PDF is approved, keep the resume download link unset. The provided reference PDF is not copied to `public/`.
+
+## Phase 15 — Central HQ dossier update
+
+- Owner supplied the professional identity “Software Engineer and Aspiring AI Infrastructure Engineer,” plus six technical interests: Software engineering, Artificial intelligence, Machine learning systems, Distributed systems, LLM inference infrastructure, and Memory optimization. These are recorded as owner-supplied data, not inferred.
+- George Mason University and Augustana College are listed. The George Mason B.S. in Computer Science, 3.81/4.0 GPA, and expected May 2029 date are carried forward verbatim from the primary resume and should be confirmed for currency. Augustana College has no program, credential, GPA, or attendance dates supplied; none are added.
+- No engineering philosophy or personal-background wording was supplied. Both dossier sections visibly request owner input.
+- The Central HQ panel uses a dossier-specific presentation style but the existing portfolio renderer and navigation behavior. No city geometry, camera path, or building interaction code was changed.

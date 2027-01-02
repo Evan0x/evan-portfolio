@@ -18,7 +18,7 @@ assert.ok(!panelSource.includes("portfolio-review-draft"), "review-only claims a
 assert.match(gitignore, /^\/reference\//m, "private reference directory is ignored");
 
 const expected = {
-  "central-hq": ["about", "education", "career-interests"],
+  "central-hq": ["professional-introduction", "education", "technical-interests", "engineering-philosophy", "career-direction", "personal-background"],
   "engineering-tower": ["software-projects", "programming-languages", "technical-skills-stack"],
   "ai-research-lab": ["memflow", "ai-infrastructure", "machine-learning", "rag-semantic-search", "research-publications"],
   "innovation-hub": ["internships-work-experience", "hackathons", "awards", "entrepreneurial-projects", "activities"],
@@ -35,8 +35,8 @@ for (const [id, sectionIds] of Object.entries(expected)) {
     assert.ok(section.title && section.items.length > 0, `${id}/${section.id}: populated section`);
     for (const item of section.items) {
       assert.ok(item.id && item.title && item.kind && item.source && item.reviewStatus, `${id}/${item.id}: typed content metadata`);
-      assert.ok(["resume", "supplemental", "not-supplied"].includes(item.source));
-      assert.ok(["resume-source", "owner-review", "missing"].includes(item.reviewStatus));
+      assert.ok(["resume", "supplemental", "owner", "not-supplied"].includes(item.source));
+      assert.ok(["resume-source", "owner-supplied", "owner-review", "missing"].includes(item.reviewStatus));
       if (item.source === "supplemental") assert.equal(item.reviewStatus, "owner-review", `${item.id}: supplemental claim flagged`);
       for (const link of item.links ?? []) {
         assert.ok(link.label && typeof link.external === "boolean");
@@ -46,6 +46,26 @@ for (const [id, sectionIds] of Object.entries(expected)) {
   }
 }
 
+const central = landmarkPortfolioContent["central-hq"];
+assert.equal(central.layout, "personnel-dossier");
+assert.deepEqual(central.dossier, {
+  subjectName: "Evan Yibole",
+  professionalIdentity: "Software Engineer and Aspiring AI Infrastructure Engineer",
+});
+const centralSections = Object.fromEntries(central.sections.map((section) => [section.id, section]));
+const educationTitles = centralSections.education.items.map((item) => item.title);
+assert.ok(educationTitles.includes("George Mason University"));
+assert.ok(educationTitles.includes("Augustana College"));
+const augustana = centralSections.education.items.find((item) => item.id === "augustana-college");
+assert.equal(augustana.reviewStatus, "owner-supplied");
+assert.match(augustana.summary, /not supplied/i, "Augustana degree/date details stay unspecified");
+assert.deepEqual(centralSections["technical-interests"].items[0].tags, [
+  "Software engineering", "Artificial intelligence", "Machine learning systems",
+  "Distributed systems", "LLM inference infrastructure", "Memory optimization",
+]);
+assert.equal(centralSections["engineering-philosophy"].items[0].reviewStatus, "missing");
+assert.equal(centralSections["personal-background"].items[0].reviewStatus, "missing");
+
 const serialized = JSON.stringify(landmarkPortfolioContent);
 assert.ok(!serialized.includes("+1 (202) 439-7565"), "private phone number is excluded");
 assert.ok(!serialized.includes("Fairfax, VA"), "location is excluded from portfolio data");
@@ -54,4 +74,4 @@ assert.ok(!serialized.includes("+1 (202)"), "phone-number variants are excluded"
 const network = landmarkPortfolioContent["network-tower"];
 const resumeItem = network.sections.find((section) => section.id === "resume-download").items[0];
 assert.equal(resumeItem.reviewStatus, "missing", "public resume stays disabled until supplied and approved");
-console.log("Portfolio data validation passed (five categories, source/review flags, links, and privacy checks).");
+console.log("Portfolio data validation passed (five buildings, Central HQ dossier fields, source/review flags, links, and privacy checks).");

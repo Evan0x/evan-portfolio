@@ -4,6 +4,15 @@ Updated: 2027-01-02
 
 ## Current milestone
 
+### Phase 15 — Central HQ personnel dossier
+
+- [x] Add Evan Yibole’s owner-supplied professional identity to the typed Central HQ profile.
+- [x] Add the six owner-supplied technical interests.
+- [x] List George Mason University and Augustana College; preserve resume-sourced GMU details and leave Augustana program/date/credential unspecified.
+- [x] Add sections for introduction, education, technical interests, engineering philosophy, career direction, and personal background.
+- [x] Style Central HQ as an accessible futuristic dossier without changing the city, camera, or building interactions.
+- [x] Mark engineering philosophy and personal background as missing owner input.
+
 ### Phase 14.5 — Portfolio content preparation
 
 - [x] Read the supplied one-page resume as primary and compare supplementary `reference/portfolio.md`; the requested `portfolio-info.md` is absent.
@@ -223,3 +232,6 @@ Phase 14 validation: `npm run test:navigation`, `npm run validate:city`, `npm ru
 
 
 Phase 14.5 validation: PDF text extraction and visual render inspection completed for the supplied one-page resume; `npm run test:portfolio`, `npm run test:navigation`, `npm run validate:city`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Privacy checks confirm no phone, location, public resume path, or review-only module import in the portfolio panel. The resume PDF itself remains in ignored `reference/` and was not copied to `public/`. Repository claims from the supplementary Markdown were not externally verified.
+
+
+Phase 15 validation: `npm run validate:city`, `npm run test:navigation`, `npm run test:portfolio`, `npm run typecheck`, `npm run lint`, `npm run build`, and `git diff --check` passed. Central HQ checks cover dossier layout, supplied identity/interests, both named institutions, resume provenance for GMU details, and missing-field flags. Augustana has no invented degree or date details. The 3D city, camera, and building-interaction modules were not changed.

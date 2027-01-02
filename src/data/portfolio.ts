@@ -1,7 +1,7 @@
 import type { LandmarkId } from "@/config/city/buildingRegistry";
 
-export type PortfolioSource = "resume" | "supplemental" | "not-supplied";
-export type PortfolioReviewStatus = "resume-source" | "owner-review" | "missing";
+export type PortfolioSource = "resume" | "supplemental" | "owner" | "not-supplied";
+export type PortfolioReviewStatus = "resume-source" | "owner-supplied" | "owner-review" | "missing";
 export type PortfolioItemKind =
   | "about"
   | "education"
@@ -51,6 +51,8 @@ export interface PortfolioSection {
 
 export interface LandmarkPortfolioContent {
   readonly landmarkId: LandmarkId;
+  readonly layout?: "standard" | "personnel-dossier";
+  readonly dossier?: { readonly subjectName: string; readonly professionalIdentity: string };
   readonly title: string;
   readonly eyebrow: string;
   readonly sections: readonly PortfolioSection[];
@@ -68,6 +70,12 @@ const missingItem = (item: Omit<PortfolioItem, "source" | "reviewStatus">): Port
   reviewStatus: "missing",
 });
 
+const ownerItem = (item: Omit<PortfolioItem, "source" | "reviewStatus">): PortfolioItem => ({
+  ...item,
+  source: "owner",
+  reviewStatus: "owner-supplied",
+});
+
 const projectImage = (title: string): PortfolioImage => ({
   src: null,
   alt: `${title} project image placeholder`,
@@ -79,39 +87,88 @@ const projectLink = (label: string, href: string): PortfolioLink => ({ label, hr
 export const landmarkPortfolioContent: Readonly<Record<LandmarkId, LandmarkPortfolioContent>> = {
   "central-hq": {
     landmarkId: "central-hq",
+    layout: "personnel-dossier",
+    dossier: { subjectName: "Evan Yibole", professionalIdentity: "Software Engineer and Aspiring AI Infrastructure Engineer" },
     title: "Central HQ",
-    eyebrow: "About / Education / Direction",
+    eyebrow: "Personnel dossier / Professional profile",
     sections: [
       {
-        id: "about",
-        title: "About me",
-        items: [resumeItem({
+        id: "professional-introduction",
+        title: "Professional introduction",
+        items: [ownerItem({
           id: "profile-summary",
           kind: "about",
           title: "Evan Yibole",
-          summary: "Computer Science student pursuing a B.S. in Computer Science at George Mason University. The supplied resume lists a 3.81/4.0 GPA and expected graduation in May 2029.",
-          tags: ["Software engineering", "AI inference"],
+          summary: "Software Engineer and Aspiring AI Infrastructure Engineer.",
         })],
       },
       {
         id: "education",
         title: "Education",
-        items: [resumeItem({
-          id: "gmu-computer-science",
-          kind: "education",
-          title: "George Mason University — B.S. in Computer Science",
-          summary: "GPA 3.81/4.0. Expected May 2029. Coursework listed: Object-Oriented Programming, Discrete Math, Data Structures & Algorithms, and Web Programming. Additional training: AI Engineering 301 (CodePath).",
-          period: "Expected May 2029",
+        items: [
+          resumeItem({
+            id: "gmu-computer-science",
+            kind: "education",
+            title: "George Mason University",
+            summary: "The supplied resume lists a B.S. in Computer Science, GPA 3.81/4.0, and expected graduation in May 2029. Confirm that these details remain current before publication.",
+            period: "Expected May 2029",
+            tags: ["B.S. in Computer Science", "GPA 3.81/4.0"],
+          }),
+          ownerItem({
+            id: "augustana-college",
+            kind: "education",
+            title: "Augustana College",
+            summary: "Institution supplied by the portfolio owner. Program, attendance dates, and credential details were not supplied.",
+          }),
+        ],
+      },
+      {
+        id: "technical-interests",
+        title: "Technical interests",
+        items: [ownerItem({
+          id: "technical-interests-list",
+          kind: "interest",
+          title: "Areas of interest",
+          summary: "Technical interests supplied by the portfolio owner.",
+          tags: [
+            "Software engineering",
+            "Artificial intelligence",
+            "Machine learning systems",
+            "Distributed systems",
+            "LLM inference infrastructure",
+            "Memory optimization",
+          ],
         })],
       },
       {
-        id: "career-interests",
-        title: "Career interests",
+        id: "engineering-philosophy",
+        title: "Engineering philosophy",
         items: [missingItem({
-          id: "career-interests-review",
+          id: "engineering-philosophy-pending",
+          kind: "about",
+          title: "Owner input needed",
+          summary: "No engineering philosophy statement has been supplied. Add the portfolio owner’s own wording before publication.",
+        })],
+      },
+      {
+        id: "career-direction",
+        title: "Career direction",
+        items: [ownerItem({
+          id: "career-direction-summary",
           kind: "interest",
-          title: "Career interests pending review",
-          summary: "Career interests are not stated in the resume. Supplementary draft content is held for owner review.",
+          title: "Software engineering / AI infrastructure",
+          summary: "Professional identity supplied by the portfolio owner: Software Engineer and Aspiring AI Infrastructure Engineer.",
+          tags: ["Software Engineer", "Aspiring AI Infrastructure Engineer"],
+        })],
+      },
+      {
+        id: "personal-background",
+        title: "Personal background",
+        items: [missingItem({
+          id: "personal-background-pending",
+          kind: "about",
+          title: "Owner input needed",
+          summary: "Personal background details were not supplied. This section remains intentionally blank until approved wording is provided.",
         })],
       },
     ],

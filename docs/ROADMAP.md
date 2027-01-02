@@ -87,13 +87,19 @@
 - Clearly mark all unsupplied content as placeholder until verified details and assets are supplied.
 - Gather real biography, project details, links, and visual references to replace placeholders.
 
-## Phase 14.5 — Portfolio content preparation (current)
+## Phase 14.5 — Portfolio content preparation (complete)
 
 - Extract primary resume facts into typed content assigned to the five landmarks.
 - Keep supplementary-only claims in owner-review drafts and document missing/conflicting facts.
 - Keep reference documents private and withhold the resume download pending public-version approval.
 
-## Phase 15 — Release readiness
+## Phase 15 — Central HQ personnel dossier (current)
+
+- Add the supplied professional identity and interests to the typed Central HQ record.
+- Include George Mason University and Augustana College without filling unknown program or date details.
+- Present an accessible futuristic personnel dossier; flag missing philosophy and background content for owner review.
+
+## Phase 16 — Release readiness
 
 - Add verified content, SEO metadata, social preview assets, and analytics only if requested.
 - Test across browsers, screen sizes, input methods, and WebGL availability.

@@ -40,6 +40,7 @@ export function PortfolioPanel({ landmarkId, open }: PortfolioPanelProps) {
   return (
     <aside
       className="portfolio-panel glass-panel"
+      data-panel-layout={content.layout ?? "standard"}
       aria-labelledby="portfolio-panel-title"
       aria-hidden={!open}
       hidden={!open}
@@ -54,8 +55,19 @@ export function PortfolioPanel({ landmarkId, open }: PortfolioPanelProps) {
         </button>
       </header>
 
+      {content.layout === "personnel-dossier" && content.dossier && (
+        <section className="personnel-dossier" aria-label="Personnel identity record">
+          <div className="personnel-dossier__monogram" aria-hidden="true">EY</div>
+          <dl>
+            <div><dt>Subject</dt><dd>{content.dossier.subjectName}</dd></div>
+            <div><dt>Professional identity</dt><dd>{content.dossier.professionalIdentity}</dd></div>
+            <div><dt>Record</dt><dd>Central HQ / Personnel dossier</dd></div>
+          </dl>
+        </section>
+      )}
+
       {content.sections.map((section) => {
-        const visibleItems = section.items.filter((item) => item.reviewStatus === "resume-source");
+        const visibleItems = section.items.filter((item) => item.reviewStatus === "resume-source" || item.reviewStatus === "owner-supplied");
         const pendingCount = section.items.length - visibleItems.length;
         return (
           <section className="portfolio-panel__section" aria-labelledby={`portfolio-section-${section.id}`} key={section.id}>
@@ -95,7 +107,7 @@ export function PortfolioPanel({ landmarkId, open }: PortfolioPanelProps) {
             ))}
             {pendingCount > 0 && (
               <p className="portfolio-panel__review-note">
-                {pendingCount} {pendingCount === 1 ? "item needs" : "items need"} owner review before public display.
+                {pendingCount} {pendingCount === 1 ? "item needs" : "items need"} owner details or review before public display.
               </p>
             )}
           </section>
