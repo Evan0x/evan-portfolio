@@ -30,6 +30,20 @@ export interface PortfolioImage {
   readonly caption: string;
 }
 
+export type ProjectDetail =
+  | { readonly status: "resume-source"; readonly text: string }
+  | { readonly status: "not-supplied"; readonly text: null };
+
+export interface ProjectPresentation {
+  readonly engineeringProblem: ProjectDetail;
+  readonly architecture: ProjectDetail;
+  readonly implementationDetails: ProjectDetail;
+  readonly technicalChallenges: ProjectDetail;
+  readonly screenshot: PortfolioImage;
+  readonly repository?: PortfolioLink;
+  readonly liveDemonstration?: PortfolioLink;
+}
+
 export interface PortfolioItem {
   readonly id: string;
   readonly kind: PortfolioItemKind;
@@ -41,17 +55,19 @@ export interface PortfolioItem {
   readonly tags?: readonly string[];
   readonly links?: readonly PortfolioLink[];
   readonly image?: PortfolioImage | null;
+  readonly projectPresentation?: ProjectPresentation;
 }
 
 export interface PortfolioSection {
   readonly id: string;
   readonly title: string;
+  readonly presentation?: "standard" | "technology-stack";
   readonly items: readonly PortfolioItem[];
 }
 
 export interface LandmarkPortfolioContent {
   readonly landmarkId: LandmarkId;
-  readonly layout?: "standard" | "personnel-dossier";
+  readonly layout?: "standard" | "personnel-dossier" | "engineering-operations";
   readonly dossier?: { readonly subjectName: string; readonly professionalIdentity: string };
   readonly title: string;
   readonly eyebrow: string;
@@ -175,47 +191,71 @@ export const landmarkPortfolioContent: Readonly<Record<LandmarkId, LandmarkPortf
   },
   "engineering-tower": {
     landmarkId: "engineering-tower",
+    layout: "engineering-operations",
     title: "Engineering Tower",
-    eyebrow: "Software / Projects / Stack",
+    eyebrow: "Engineering operations / Project registry",
     sections: [
       {
-        id: "software-projects",
-        title: "Software engineering projects",
+        id: "featured-projects",
+        title: "Featured software projects",
         items: [
-          resumeItem({
-            id: "syllapin",
-            kind: "project",
-            title: "Syllapin — Founder & Software Engineer",
-            period: "2026–Present",
-            summary: "Built a Java and Spring Boot API using Apache PDFBox and Gemini to extract assignment, quiz, and exam dates from syllabi for downloadable .ics calendars. Built a React review and edit interface with upload validation, source-quote verification, and Spring MVC tests. Automated tests with GitHub Actions and reduced Docker image size by 48% with multi-stage builds.",
-            tags: ["Java", "Spring Boot", "React", "Apache PDFBox", "Gemini", "GitHub Actions", "Docker"],
-            image: projectImage("Syllapin"),
-            links: [projectLink("GitHub repository", "https://github.com/Evan0x/Syllapin")],
-          }),
           resumeItem({
             id: "aveloop",
             kind: "project",
             title: "AveLoop — Wajo Hackathon",
             period: "October 2026",
-            summary: "Built a parser for medications, follow-ups, and warning signs in discharge notes or photos, with a review screen for confirming dates. Integrated Fo’s voice agent via MCP for reminders, clinic or pharmacy calls, and spoken playback of an approved plan.",
+            summary: "A parser for medications, follow-ups, and warning signs in discharge notes or photos, with a review step for confirming dates.",
             tags: ["MCP", "Voice agent"],
-            image: projectImage("AveLoop"),
-            links: [projectLink("Demo", "https://aveloop.vercel.app")],
+            projectPresentation: {
+              engineeringProblem: { status: "not-supplied", text: null },
+              architecture: { status: "not-supplied", text: null },
+              implementationDetails: { status: "resume-source", text: "Built the discharge-instructions parser and date-review screen. Integrated Fo’s voice agent via MCP to set medication reminders, call clinics or pharmacies, and read the approved plan aloud." },
+              technicalChallenges: { status: "not-supplied", text: null },
+              screenshot: projectImage("AveLoop"),
+              liveDemonstration: projectLink("Live demonstration", "https://aveloop.vercel.app"),
+            },
           }),
           resumeItem({
             id: "avelamed",
             kind: "project",
             title: "AvelaMed — AugieHack Health Track",
             period: "April 2026",
-            summary: "Contributed to backend development and interface design for a full-stack healthcare application with a multi-page patient and results workflow. Earned an Honorable Mention in the health track.",
-            image: projectImage("AvelaMed"),
-            links: [projectLink("Demo", "https://avelamed.vercel.app")],
+            summary: "A full-stack healthcare application with a multi-page patient and results workflow. Contributed to backend development and interface design; the project earned an Honorable Mention in the health track.",
+            projectPresentation: {
+              engineeringProblem: { status: "not-supplied", text: null },
+              architecture: { status: "not-supplied", text: null },
+              implementationDetails: { status: "resume-source", text: "Contributed to backend development and collaborated on interface design for the patient and results workflow." },
+              technicalChallenges: { status: "not-supplied", text: null },
+              screenshot: projectImage("AvelaMed"),
+              liveDemonstration: projectLink("Live demonstration", "https://avelamed.vercel.app"),
+            },
           }),
         ],
       },
       {
+        id: "additional-verified-projects",
+        title: "Additional verified software engineering projects",
+        items: [resumeItem({
+          id: "syllapin",
+          kind: "project",
+          title: "Syllapin — Founder & Software Engineer",
+          period: "2026–Present",
+          summary: "A syllabus-to-calendar application. The resume describes a Java/Spring Boot API, Apache PDFBox and Gemini extraction, a React review interface, validation and tests, and downloadable .ics calendars.",
+          tags: ["Java", "Spring Boot", "React", "Apache PDFBox", "Gemini", "GitHub Actions", "Docker"],
+          projectPresentation: {
+            engineeringProblem: { status: "not-supplied", text: null },
+            architecture: { status: "not-supplied", text: null },
+            implementationDetails: { status: "resume-source", text: "Extracts assignment, quiz, and exam dates from syllabi for downloadable .ics calendars. Includes a React review/edit flow, upload validation, source-quote verification, Spring MVC tests, and GitHub Actions. The resume states a 48% Docker image-size reduction with multi-stage builds; confirm this metric before publication." },
+            technicalChallenges: { status: "not-supplied", text: null },
+            screenshot: projectImage("Syllapin"),
+            repository: projectLink("GitHub repository", "https://github.com/Evan0x/Syllapin"),
+          },
+        })],
+      },
+      {
         id: "programming-languages",
         title: "Programming languages",
+        presentation: "technology-stack",
         items: [resumeItem({
           id: "languages",
           kind: "skill-group",
@@ -225,13 +265,40 @@ export const landmarkPortfolioContent: Readonly<Record<LandmarkId, LandmarkPortf
         })],
       },
       {
-        id: "technical-skills-stack",
-        title: "Technical skills / technology stack",
-        items: [
-          resumeItem({ id: "frameworks", kind: "skill-group", title: "Frameworks & libraries", summary: "", tags: ["React", "Next.js", "Node.js", "Express", "Spring Boot", "JUnit", "Sentence Transformers", "FastAPI", "PyTorch"] }),
-          resumeItem({ id: "databases-data-tools", kind: "skill-group", title: "Databases & data tools", summary: "", tags: ["Supabase", "PostgreSQL", "pgvector", "MongoDB", "Pandas", "NumPy", "Matplotlib"] }),
-          resumeItem({ id: "developer-tools", kind: "skill-group", title: "Tools & platforms", summary: "", tags: ["AWS", "Docker", "Git", "GitHub Actions", "Linux", "REST APIs", "OAuth", "LLM API"] }),
-        ],
+        id: "frontend-stack",
+        title: "Frontend",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "frontend", kind: "skill-group", title: "Frontend", summary: "", tags: ["React", "Next.js", "HTML/CSS"] })],
+      },
+      {
+        id: "backend-stack",
+        title: "Backend",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "backend", kind: "skill-group", title: "Backend", summary: "", tags: ["Node.js", "Express", "Spring Boot", "FastAPI", "REST APIs", "OAuth", "LLM API"] })],
+      },
+      {
+        id: "database-stack",
+        title: "Databases",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "databases", kind: "skill-group", title: "Databases", summary: "", tags: ["Supabase", "PostgreSQL", "pgvector", "MongoDB"] })],
+      },
+      {
+        id: "developer-tools-stack",
+        title: "Developer tools",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "developer-tools", kind: "skill-group", title: "Developer tools", summary: "", tags: ["Git", "GitHub Actions", "JUnit", "Linux"] })],
+      },
+      {
+        id: "libraries-data-stack",
+        title: "Frameworks, libraries & data tools",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "libraries-data", kind: "skill-group", title: "Libraries & data tools", summary: "", tags: ["Sentence Transformers", "PyTorch", "Pandas", "NumPy", "Matplotlib"] })],
+      },
+      {
+        id: "infrastructure-stack",
+        title: "Infrastructure",
+        presentation: "technology-stack",
+        items: [resumeItem({ id: "infrastructure", kind: "skill-group", title: "Infrastructure", summary: "", tags: ["AWS", "Docker"] })],
       },
     ],
   },

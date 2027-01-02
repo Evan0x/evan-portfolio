@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import type { LandmarkId } from "@/config/city/buildingRegistry";
+import { ProjectCard } from "@/ui/ProjectCard";
+import { TechnologyStack } from "@/ui/TechnologyStack";
 import { landmarkPortfolioContent } from "@/data/portfolio";
 import { useCameraNavigationStore } from "@/state/useCameraNavigationStore";
 
@@ -55,6 +57,14 @@ export function PortfolioPanel({ landmarkId, open }: PortfolioPanelProps) {
         </button>
       </header>
 
+      {content.layout === "engineering-operations" && (
+        <section className="engineering-operations" aria-label="Engineering project operations summary">
+          <span>Project registry / resume-sourced</span>
+          <strong>{content.sections.flatMap((section) => section.items).filter((item) => item.kind === "project").length} project entries</strong>
+          <span>Overview / stack / implementation records</span>
+        </section>
+      )}
+
       {content.layout === "personnel-dossier" && content.dossier && (
         <section className="personnel-dossier" aria-label="Personnel identity record">
           <div className="personnel-dossier__monogram" aria-hidden="true">EY</div>
@@ -69,42 +79,46 @@ export function PortfolioPanel({ landmarkId, open }: PortfolioPanelProps) {
       {content.sections.map((section) => {
         const visibleItems = section.items.filter((item) => item.reviewStatus === "resume-source" || item.reviewStatus === "owner-supplied");
         const pendingCount = section.items.length - visibleItems.length;
-        return (
+        return section.presentation === "technology-stack" ? (
+          <TechnologyStack key={section.id} section={section} />
+        ) : (
           <section className="portfolio-panel__section" aria-labelledby={`portfolio-section-${section.id}`} key={section.id}>
             <h3 id={`portfolio-section-${section.id}`}>{section.title}</h3>
-            {visibleItems.map((item) => (
-              <article className="portfolio-entry" key={item.id}>
-                <div className="portfolio-entry__heading">
-                  <h4>{item.title}</h4>
-                  {item.period && <span className="portfolio-entry__period">{item.period}</span>}
-                </div>
-                {item.summary && <p>{item.summary}</p>}
-                {item.image && (
-                  <figure className="portfolio-project__figure">
-                    {item.image.src
-                      ? <Image src={item.image.src} alt={item.image.alt} width={760} height={480} sizes="(max-width: 600px) 90vw, 420px" />
-                      : <div className="portfolio-project__image-placeholder" role="img" aria-label={item.image.alt}>IMAGE / PENDING</div>}
-                    <figcaption>{item.image.caption}</figcaption>
-                  </figure>
-                )}
-                {item.tags && item.tags.length > 0 && (
-                  <ul className="portfolio-project__tags" aria-label={`${item.title} technologies and topics`}>
-                    {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                  </ul>
-                )}
-                {item.links && item.links.length > 0 && (
-                  <ul className="portfolio-project__links" aria-label={`${item.title} links`}>
-                    {item.links.map((link) => (
-                      <li key={link.label}>
-                        {link.href
-                          ? <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label}{link.external ? " ↗" : ""}</a>
-                          : <span>{link.label} / pending</span>}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
-            ))}
+            {visibleItems.map((item) => item.projectPresentation
+              ? <ProjectCard key={item.id} item={item} />
+              : (
+                <article className="portfolio-entry" key={item.id}>
+                  <div className="portfolio-entry__heading">
+                    <h4>{item.title}</h4>
+                    {item.period && <span className="portfolio-entry__period">{item.period}</span>}
+                  </div>
+                  {item.summary && <p>{item.summary}</p>}
+                  {item.image && (
+                    <figure className="portfolio-project__figure">
+                      {item.image.src
+                        ? <Image src={item.image.src} alt={item.image.alt} width={760} height={480} sizes="(max-width: 600px) 90vw, 420px" />
+                        : <div className="portfolio-project__image-placeholder" role="img" aria-label={item.image.alt}>IMAGE / PENDING</div>}
+                      <figcaption>{item.image.caption}</figcaption>
+                    </figure>
+                  )}
+                  {item.tags && item.tags.length > 0 && (
+                    <ul className="portfolio-project__tags" aria-label={`${item.title} technologies and topics`}>
+                      {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
+                  )}
+                  {item.links && item.links.length > 0 && (
+                    <ul className="portfolio-project__links" aria-label={`${item.title} links`}>
+                      {item.links.map((link) => (
+                        <li key={link.label}>
+                          {link.href
+                            ? <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noreferrer" : undefined}>{link.label}{link.external ? " ↗" : ""}</a>
+                            : <span>{link.label} / pending</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              ))}
             {pendingCount > 0 && (
               <p className="portfolio-panel__review-note">
                 {pendingCount} {pendingCount === 1 ? "item needs" : "items need"} owner details or review before public display.
